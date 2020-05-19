@@ -4,7 +4,7 @@
     - [Libraries](#Libraries)
 - [Code](#Code)
     - [Overview](#Overview)
-    - [LED aansturing](#LED-aansturing)
+    - [LED ring aansturing](#LED-ring-aansturing)
     - [Doel switch lezen](#Doel-switch-lezen)
     - [Seriële communicatie](#Seriële-communicatie)
     - [Speler management](#Speler-management)
@@ -17,7 +17,7 @@
 # Code
 ## Overview
 
-## LED aansturing
+## LED ring aansturing
 
 ## Doel switch lezen
 
