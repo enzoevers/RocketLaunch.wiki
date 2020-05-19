@@ -22,13 +22,15 @@ De andere twee (de onderste twee in de afbeelding hieronder) zijn er om er voor 
 
 <a name="Protocol"></a>
 ## Protocol
+
+### Achtergrond informatie
 Een protocol is een vooraf afgesproken manier van hoe met elkaar om te gaan. Voorbeelden zijn bijvoorbeeld dat je jezelf voorstelt als je een iemand voor het eerst ontmoet en dat je je naam zegt als je de telefoon opneemt.
 
 De Micro:Bit en de Arduino praten ook met elkaar. Ze vertellen dat er mag worden gestart en welke speler een punt heeft gescoord. Als programmeur moeten we dan wel vaststellen wat het protocol is wat ze met elkaar gaan spreken. Anders weet de ontvanger (de Micro:Bit of Arduino) van een bericht niet wat er mee gedaan moet worden.
 
 **Maar**, alleen maar bepalen wat ze gaan zeggen is nog niet genoeg. Er moet ook worden bepaald hoe een bericht start en hoe een bericht eindigt. Als wij als mensen een tekst lezen weten we dat om een woord altijd spaties staan, dat een zin begint met een hoofdletter en eindigt met een punt, tussen alinea's een witregel zit, etc. Als we geen spatieszoudenhebbendanisditbestmoeilijktelezen.
 
-Als we de onderstaande code uitvoeren op een Arduino om de tekst "*Hallo :)*" te versturen en kijken naar de data die over de **Tx** lijn wordt verstuurd ziet dat er zo uit:
+Als we de onderstaande tekst-code uitvoeren op een Arduino, of de blokken code op een Micro:Bit, om de tekst "*Hallo :)*" te versturen en kijken naar de data die over de **Tx** lijn wordt verstuurd ziet dat er uit als een lijnn die heel vaak omhoog en omlaag gaat.
 
 ```cpp
 void setup() 
@@ -43,6 +45,8 @@ void loop()
 }
 ```
 
+![MicroBitSerieelCode](uploads/be2334c64f09e6c0c908912d8901e08a/MicroBitSerieelCode.PNG)
+
 ![SerialLogicAnalyser_HelloOnly_NoDelay](uploads/aec4e64b243f7219b785af7f92682eb9/SerialLogicAnalyser_HelloOnly_NoDelay.PNG) 
 
 Niet heel duidelijk toch? Toch wordt de data gewoon verstuurd zoals we zouden willen zoals je ziet.
@@ -50,6 +54,18 @@ Niet heel duidelijk toch? Toch wordt de data gewoon verstuurd zoals we zouden wi
 ![InkedSerialLogicAnalyser_HelloOnly_NoDelay_LI](uploads/40bad1e5398a3a31f40b2659344428b4/InkedSerialLogicAnalyser_HelloOnly_NoDelay_LI.jpg)
 
 Alles wat de Arduino (en Micro:Bit, en eigenlijk alle microprocessoren) op de pinnen zet ziet er ongeveer uit zoals je hierboven ziet. Het is een **digitaal signaal**. Dit betekent dat het signaal 'hoog' of 'laag' is, '0' of '1', 'aan' of 'uit'.
+
+Als je altijd hetzelfde bericht aan het verzenden/ontvangen bent dan zou je kunnen tellen hoeveel karakters er in bericht zitten, kijken wanneer je het eerste karakter van een bericht hebt ontvangen en dan tellen hoeveel karakters je nog moet ontvangen om het hele bericht binnen te krijgen. Meestal will je echter verschillende berichten versturen van verschillende lengtes.
+
+Om dit goed te laten gebeuren kan je gebruik maken van **start en stop karakters**. Dit kan elk karakter zijn wat je maar wilt, zolang dat karakter in geen enkel bericht voor kan komen wat je wilt verzenden. 
+
+Een bericht bestaat vaak uit meerdere delen. Als je wilt sturen dat de snelheid naar 50% moet dan stuur je bijvoorbeeld "*snelheid:50*". In dit geval moeten we ook weten wanneer het onderwerp eindigd en de waarde start. Dit kan met een **waarde scheider karakter** Dit werkt  precies zoals de start en stop karakters. Zoek een karaktere uit wat in heel enkel onderwerp en waarde terug kan komen en gebruik dit om de delen te scheiden.
+
+### Het protocol van RocketLaunch
+In het geval van RocketLaunch zijn de volgende protocol karakters gekozen:
+- Start karakter: #
+- Stop karakter: %
+- Waarde scheider karakter: ;
 
 <a name="Ontvang-enable signalen"></a>
 ## Ontvang-enable signalen
