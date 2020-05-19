@@ -2,10 +2,10 @@
 Hieronder zie je een demo video en systeem overview afbeelding. 
 
 Om meer te leren over hoe een het systeen echt werkt kan je naar de volgende pagina's gaan:
-- [Systeem werking](Systeem-werking)
-- [Micro:Bit code](/Micro:Bit-code)
-- [Arduino code](Arduino-code)
-- [Hardware](Hardware)
+- [Systeem werking](Systeem-werking): Kom meer te weten over hoe alles met elkaar samenwerkt.
+- [Micro:Bit code](/Micro:Bit-code): Zie in detail hoe de code van de Micro:Bit werkt.
+- [Arduino code](Arduino-code): Zie in detail hoe de code van de Arduinowerkt.
+- [Hardware](Hardware): Zie hoe je een duidelijk plan kan maken over hoe alle elektronica met elkaar verbonden wordt. 
 
 #
 
