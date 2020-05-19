@@ -1,4 +1,7 @@
-# Content
+# Welkom bij de beschrijving van **RocketLaunch**!
+Hieronder zie je een demo video en systeem overview afbeelding. 
+
+Om meer te leren over hoe een het systeen echt werkt kan je naar de volgende pagina's gaan:
 - [Micro:Bit code](/Micro:Bit-code)
 - [Arduino code](Arduino-code)
 - [Hardware](Hardware)
