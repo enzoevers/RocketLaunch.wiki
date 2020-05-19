@@ -73,7 +73,7 @@ Als eerste moeten er vier LED strips worden gemaakt. Voor ieder doel één. Om r
 
 Als eerste worden er in het "bij opstarten" blok twee variabelen gemaakt op het aantal leds per doel op te slaan. 
 
-![MicroBitLedStripLedCount](uploads/156ba042bba49f2f2355e0b0878fe43e/MicroBitLedStripLedCount.PNG)
+<img src="uploads/156ba042bba49f2f2355e0b0878fe43e/MicroBitLedStripLedCount.PNG" alt="MicroBitLedStripLedCount" height="125px">
 
 Deze variabelen worden daarna gebruikt om de LED strips te maken. Nadat de LED strip is gemaakt word er een 'rainbow' kleur naar de LED strip geschreven voor eerst de kleur aan te geven en daarna 'show' aan te roepen.
 
