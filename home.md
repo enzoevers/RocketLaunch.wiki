@@ -1,4 +1,4 @@
 # Content
-- [Systeem overview]()
-- [Micro:Bit code]()
-- [Arduino code]()
+- [Systeem overview](Systeem-overview)
+- [Micro:Bit code](Micro:Bit-code)
+- [Arduino code](Arduino-code)
