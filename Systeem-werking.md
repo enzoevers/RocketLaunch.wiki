@@ -1,6 +1,6 @@
 # Content
 - [Functionaliteit](#Functionaliteit)
-- [Arduino <--> Micro:Bit](#Arduino-Micro:Bit)
+- [Communicatie Arduino <--> Micro:Bit](#Communicatie Arduino-Micro:Bit)
     - [Signaaldraden](#Signaaldraden)
     - [Protocol](#Protocol)
     - [Ontvang-enable signalen](#Ontvang-enable signalen)
@@ -10,8 +10,8 @@
 ![Hardware_integratie](uploads/66ef39feb222579ad2c01b929ea6d8d2/Hardware_integratie.png)
 
 
-<a name="Arduino-Micro:Bit"></a>
-# Arduino <--> Micro:Bit
+<a name="Communicatie Arduino-Micro:Bit"></a>
+# Communicatie Arduino <--> Micro:Bit
 <a name="Signaaldraden"></a>
 ## Signaaldraden
 Tussen de Micro:Bit en Arduino lopen 4 signaaldraden. Twee daarvan zijn voor de **UART** communicatie (**U**niversal **A**synchronous **R**eceiver- **T**ransmitter) (de bovenste twee in de afbeelding hieronder). De pin waar data van verzonden wordt is de **Tx** pin (van **T**ransmit). De pin waar data op ontvangen wordt is de **Rx** pin (van **R**eceive).
