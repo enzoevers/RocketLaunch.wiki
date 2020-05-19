@@ -84,4 +84,6 @@ Nu moet er ook nog worden bepaald welke onderwerpen en welke waarden er gestuurd
 
 <a name="Ontvang-enable signalen"></a>
 ## Ontvang-enable signalen
+Waarom zijn deze extra singalen nodig? Dit heeft te maken met het aansturen van de LED strips. Als er een nieuw karakter op de **Rx** lijn binnenkomt dan is er een stukje hardware dan het ontvangen karakter opslaat. Dit is echter maar klein stukje opslag. Daarom triggered dit stukje hardware een interrupt. Een interrupt wil zeggen dat de code die de microprocessor op dat moment aan het uitvoeren is onmiddelijk wordt gestopt om de interrupt af te handelen. Waneer de interrupt van de Rx lijn afgaat dan wordt het ontvangen karakter in een grote opslag geplaatst door de software. Als dit is gedaan dan kan de microprocessor weer verder gaan met waar het mee bezig was.
 
+![UartInterrupt](uploads/46c8d62b267e08ebf4ec8f9ff2a91f21/UartInterrupt.png)
