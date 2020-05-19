@@ -84,8 +84,15 @@ Nu moet er ook nog worden bepaald welke onderwerpen en welke waarden er gestuurd
 
 <a name="Ontvang-enable signalen"></a>
 ## Ontvang-enable signalen
-Waarom zijn deze extra singalen nodig? Dit heeft te maken met het aansturen van de LED strips. Maar voordat we het over de LED strip gaan hebben moeten we eerst weten hoe de UART op een microprocessor werkt. Samen met de afbeelding hieronder zal ik het proberen duidelijk te maken. 
+Waarom zijn deze extra singalen nodig? Dit heeft te maken met **interrupts** en het **aansturen van de LED strips**. Maar voordat we het over de LED strip gaan hebben moeten we eerst weten hoe de UART op een microprocessor werkt. Samen met de afbeelding hieronder zal ik het proberen duidelijk te maken. 
 
 Als er een nieuw karakter op de **Rx** lijn binnenkomt (**1**) dan is er een stukje hardware dan het ontvangen karakter opslaat. Dit is echter maar klein stukje opslag. Daarom triggered dit stukje hardware een interrupt (**2**). Een interrupt wil zeggen dat de code die de microprocessor op dat moment aan het uitvoeren is onmiddelijk wordt gestopt om de interrupt af te handelen. Waneer de interrupt van de UART hardware afgaat dan wordt het ontvangen karakter in een grote opslag geplaatst door de software (**3**). Als dit is gedaan dan kan de microprocessor weer verder gaan met waar het mee bezig was.
 
 ![UartInterrupt](uploads/46c8d62b267e08ebf4ec8f9ff2a91f21/UartInterrupt.png)
+
+Wat heeft dit te maken met de LED strip? Om kort te zijn. Om de LED strip aan te sturen van dit type (WS2812B) worden de interrupts uitgeschakeld tijdens het schrijven van de kleur naar de LED strip. Dit betekend dat karakters die door de UART hardware worden ontvangen terwijl er een kleur naar de LED strip wordt geschreven niet naar de grotere opslag kunnen worden verplaatst (want er de interrupts zijn uitgeschakeld) en dus verloren gaan.
+
+Om te voorkomen dat de karakters verloren gaan zijn de extra signalen toegevoegd. Voordat de Arduino/Micro:bit naar de LED strip gaat schrijven wordt het ontvang-enable signaal naar 0 geschreven. De andere processor leest nu dus een 0 op dit signaal en weet dat het geen bericht moet gaan sturen omdat het anders verloren gaat.
+
+- Ontvang-enable signaal is **0**: Het kan nu geen bericht ontvangen.
+- Ontvang-enable signaal is **1**: Het kan nu een bericht ontvangen.
