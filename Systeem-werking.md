@@ -9,6 +9,15 @@
 # Functionaliteit
 ![Hardware_integratie](uploads/66ef39feb222579ad2c01b929ea6d8d2/Hardware_integratie.png)
 
+In de afbeelding hierboven zie je in grote blokken wat waar waar aan gekoppeld is. Ook zie je wat de belangrijkste functies zijn.
+
+In de afbeeldingen hieronder zie je in meer detail hoe de flow van het systeeem werkt. (De Nederlands versie is nog in de maak)
+
+![Flowchart](uploads/d5975d23c0a9074464f606a19d36ad67/Flowchart.png)
+
+De rechthoekige groene blokken zijn een process opzich. In de afbeelding hieronder is dit process in meer detail uitgewerkt.
+
+![Flowchart_animation_process](uploads/c3169abadb92ad1bab0fc56907662a33/Flowchart_animation_process.png) 
 
 <a name="Communicatie Arduino-Micro:Bit"></a>
 # Communicatie Arduino <--> Micro:Bit
