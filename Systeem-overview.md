@@ -22,6 +22,11 @@ De andere twee (de onderste twee in de afbeelding hieronder) zijn er om er voor 
 
 <a name="Protocol"></a>
 ## Protocol
+Een protocol is een vooraf afgesproken manier van hoe met elkaar om te gaan. Voorbeelden zijn bijvoorbeeld dat je jezelf voorstelt als je een iemand voor het eerst ontmoet en dat je je naam zegt als je de telefoon opneemt.
+
+De Micro:Bit en de Arduino praten ook met elkaar. Ze vertellen dat er mag worden gestart en welke speler een punt heeft gescoord. Als programmeur moeten we dan wel vaststellen wat het protocol is wat ze met elkaar gaan spreken. Anders weet de ontvanger (de Micro:Bit of Arduino) van een bericht niet wat er mee gedaan moet worden.
+
+
 
 <a name="Ontvang-enable signalen"></a>
 ## Ontvang-enable signalen
