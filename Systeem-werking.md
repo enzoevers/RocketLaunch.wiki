@@ -70,17 +70,17 @@ In het geval van RocketLaunch zijn de volgende **protocol karakters** gekozen:
 Nu moet er ook nog worden bepaald welke onderwerpen en welke waarden er gestuurd gaan worden. Om zo snel mogelijk de data over te sturen worden er geen hele zinnen gestuurd maar enkel een getal. Waneer de Arduino/Micro:Bit het getal als onderwerp ontvangt weet de code wat er moet gebeuren.
 
 #### Arduino verstuurd naar Micro:Bit
-| Onderwerp | Vertstuurd getal | Eerste meegestuurde waarde |
-| :--       | :-:              | :--                        |
-| Aantal spelers | 1 | 1: Als er alleen wordt gespeeld.<br>2: Als er met twee personen wordt gespeeld. |
-| Spel mode | 2 | 1: Speel tot het maximum aantal punten.<br>2: Score zo veel mogelijk punten binnen de tijd. |
-| Start het spel | 3 | Niks |
-| Stop het spel | 4 | Niks |
+| Onderwerp | Vertstuurd getal | Eerste meegestuurde waarde | Voorbeeld |
+| :--       | :-:              | :--                        | :--       |
+| Aantal spelers | 1 | 1: Als er alleen wordt gespeeld.<br>2: Als er met twee personen wordt gespeeld. | #1;2% |
+| Spel mode | 2 | 1: Speel tot het maximum aantal punten.<br>2: Score zo veel mogelijk punten binnen de tijd. | #2;1% |
+| Start het spel | 3 | Niks | #3% |
+| Stop het spel | 4 | Niks | #4% |
 
 #### Micro:Bit verstuurd naar Arduino
-| Onderwerp | Vertstuurd getal | Eerste meegestuurde waarde | Tweede meegestuurde waarde |
-| :--       | :-:              | :--                        | :--                        |
-| Doel geraakt | 1 | 1: Punten voor speler 1.<br>2: Punten voor speler 2. | De waarde van het geraakte doel. |
+| Onderwerp | Vertstuurd getal | Eerste meegestuurde waarde | Tweede meegestuurde waarde | Voorbeeld |
+| :--       | :-:              | :--                        | :--                        | :--       |
+| Doel geraakt | 1 | 1: Punten voor speler 1.<br>2: Punten voor speler 2. | De waarde van het geraakte doel. | #1;2;10% |
 
 <a name="Ontvang-enable signalen"></a>
 ## Ontvang-enable signalen
