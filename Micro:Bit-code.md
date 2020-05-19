@@ -8,11 +8,10 @@ Op deze pagina zal worden uitgelegd hoe de Micro:Bit is geprogrammeerd om in het
     - [Libraries (bibliotheken)](#Libraries-(bibliotheken))
     - [Code op de Micro:Bit zetten](#Code op de Micro:Bit zetten)
 - [Code](#Code)
-    - [Overview](#Overview)
-    - [LED ring aansturing](#LED ring aansturing)
+    - [LED ring aansturing en animaties](#LED ring aansturing en animaties)
     - [Doel switch lezen](#Doel switch lezen)
+    - [Speler en doel management](#Speler en doel management)
     - [Seriële communicatie](#Seriële communicatie)
-    - [Speler management](#Speler management)
 
 <a name="Tools & libraries"></a>
 # Tools & libraries
@@ -57,17 +56,25 @@ Als je de MadeCode app van de Microsoft store gebruikt is het heel simpel om de 
 <a name="Code"></a>
 # Code
 
-<a name="Overview"></a>
-## Overview
+De code van de Micro:Bit bestaat uit de volgende onderdelen:
+- [LED ring aansturing en animaties](#LED ring aansturing en animaties)
+- [Doel switch lezen](#Doel switch lezen)
+- [Speler en doel management](#Speler en doel management)
+- [Seriële communicatie](#Seriële communicatie)
 
-<a name="LED ring aansturing"></a>
-## LED ring aansturing
+Deze zullen nu verder worden toegelicht
+
+<a name="LED ring aansturing en animaties"></a>
+## LED ring aansturing en animaties
 
 <a name="Doel switch lezen"></a>
 ## Doel switch lezen
 
+<a name="Speler en doel management"></a>
+## Speler en doel management
+RocketLaunch kan gespeeld worden met 1 of 2 spelers. Als er met 1 speler wordt gespeeld zijn alle doelen voor die ene speler. Wanneer er met 2 spelers wordt gespeeld zijn er twee doelen voor ieder speler.
+
+Wanneer een doel wordt geraakt moeten de LEDs een korte animatie uitvoeren en moet het punt worden verstuurd naar de Arduino. Aangezien dit voor elk doel hetzelfde is kan er gebruik worden gemaakt van functies om de code compact te houden. Hier is echter wel wat administratie voor nodig.
+
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
-
-<a name="Speler management"></a>
-## Speler management
