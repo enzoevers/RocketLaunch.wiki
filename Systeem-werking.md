@@ -88,7 +88,7 @@ Waarom zijn deze extra singalen nodig? Dit heeft te maken met **interrupts** en 
 
 Als er een nieuw karakter op de **Rx** lijn binnenkomt (**1**) dan is er een stukje hardware dan het ontvangen karakter opslaat. Dit is echter maar klein stukje opslag. Daarom triggered dit stukje hardware een interrupt (**2**). Een interrupt wil zeggen dat de code die de microprocessor op dat moment aan het uitvoeren is onmiddelijk wordt gestopt om de interrupt af te handelen. Waneer de interrupt van de UART hardware afgaat dan wordt het ontvangen karakter in een grote opslag geplaatst door de software (**3**). Als dit is gedaan dan kan de microprocessor weer verder gaan met waar het mee bezig was.
 
-![UartInterrupt](uploads/46c8d62b267e08ebf4ec8f9ff2a91f21/UartInterrupt.png)
+![UartInterrupt](uploads/98008d98a1541f0ab24ed442904f489f/UartInterrupt.png)
 
 Wat heeft dit te maken met de LED strip? Om kort te zijn. Om de LED strip aan te sturen van dit type (WS2812B) worden de interrupts uitgeschakeld tijdens het schrijven van de kleur naar de LED strip. Dit betekend dat karakters die door de UART hardware worden ontvangen terwijl er een kleur naar de LED strip wordt geschreven niet naar de grotere opslag kunnen worden verplaatst (want er de interrupts zijn uitgeschakeld) en dus verloren gaan.
 
