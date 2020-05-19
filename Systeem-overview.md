@@ -1,3 +1,3 @@
 # Functionaliteit
 
-# Arduino <--> Micro:Bit protocol
+# Protocol: Arduino <--> Micro:Bit
