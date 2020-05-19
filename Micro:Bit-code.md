@@ -81,16 +81,22 @@ Deze variabelen worden daarna gebruikt om de LED strips te maken. Nadat de LED s
 
 ### Animaties
 Iedere doel/LED strip kent drie animatie:
-- Start
+
+TODO: Zet een video vann elke animatie er bij
+
+#### Start
+Wanneer de Micro:Bit het bericht van de Arduino krijgt dat het spel gestart kan worden wordt de volgende functie aangeroepen voor elk doel. Wat deze functie doet is:
+1. Alle LEDs uitzetten.
+2. Één voor één de LEDs aanzetten met de kleur van de juiste speler met telkens 10ms wachttijd tussen elke LED.
 
 ![MicroBitStartupAnimationFunctie](uploads/0fe4fd3524ae8875507d0c3e97a4120d/MicroBitStartupAnimationFunctie.PNG)
 
-- Stop
+#### Stop
+Wanneer de Micro:Bit het bericht van de Arduino krijgt om het spel te stoppen wordt de volgende functie aangeroepen voor elk doel. Deze functie doet eigenlijk het omgekeerde van de start functie. Met telkens 10ms tussentijd worden de LEDs één voor één uitgezet. Wanneer alle LEDs uit zijn komt worden de regenboog kleuren weer getoond die je ook ziet bij het opstarten van het systeem. 
 
 ![MicroBitStopAnimationFunctie](uploads/b9c71e5c1f25a735a1f348a8b80edb90/MicroBitStopAnimationFunctie.PNG)
 
-- Doel geraakt
-
+#### Doel geraakt
 ![MicroBitHitAnimationFunctie](uploads/8325a862a56b37184f0411e525ec33d7/MicroBitHitAnimationFunctie.PNG)
 
 <a name="Doel switch lezen"></a>
