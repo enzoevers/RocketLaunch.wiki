@@ -30,6 +30,16 @@ Een library (bibliotheek) is een stuk code die door iemand is geschreven zodat j
 
 De library die voor de Micro:Bit wordt gebruikt is de [neopixel](https://makecode.microbit.org/pkg/microsoft/pxt-neopixel) library. Deze Library maakt het makkelijk om de LED strips op de doelen aan te sturen. Meer hierover lees je onder het kopje [LED ring aansturing](#LED-ring-aansturing).
 
+Om de deze library te installeren open je in een nieuw project eerst het tabje "Geavanceerd" en klikt daarna op "Uitbreidingenn".
+
+![InkedMakeCodeUitbreidingenInstalleren_LI](uploads/5cf5c2a24234cdf1b74207cc3c247a42/InkedMakeCodeUitbreidingenInstalleren_LI.jpg)
+
+Zoek dan naar de neopixel library.
+
+![InkedZoekNaarNeopixelLibrary_LI](uploads/37c11b008f2ab8f725df89ded8f840af/InkedZoekNaarNeopixelLibrary_LI.jpg)
+
+Nu zou je in de project het kopje "NeoPixel" moeten zien staan. Als dat zo is dan is alles goed gegaan en kan je LED strips gaan aansturen. 
+
 ![NeoPixelSimpeleDemo](uploads/0b744040c245fe7d1f2ceddd5997a4e9/NeoPixelSimpeleDemo.PNG)
 
 <a name="Code op de Micro:Bit zetten"></a>
