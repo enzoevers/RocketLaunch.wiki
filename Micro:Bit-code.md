@@ -38,7 +38,7 @@ Zoek dan naar de neopixel library.
 
 ![InkedZoekNaarNeopixelLibrary_LI](uploads/37c11b008f2ab8f725df89ded8f840af/InkedZoekNaarNeopixelLibrary_LI.jpg)
 
-Nu zou je in de project het kopje "NeoPixel" moeten zien staan. Als dat zo is dan is alles goed gegaan en kan je LED strips gaan aansturen. 
+Nu zou je in je project het kopje "NeoPixel" moeten zien staan. Als dat zo is dan is alles goed gegaan en kan je LED strips gaan aansturen. 
 
 ![NeoPixelSimpeleDemo](uploads/0b744040c245fe7d1f2ceddd5997a4e9/NeoPixelSimpeleDemo.PNG)
 
