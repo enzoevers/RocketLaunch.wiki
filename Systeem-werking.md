@@ -62,10 +62,25 @@ Om dit goed te laten gebeuren kan je gebruik maken van **start en stop karakters
 Een bericht bestaat vaak uit meerdere delen. Als je wilt sturen dat de snelheid naar 50% moet dan stuur je bijvoorbeeld "*snelheid:50*". In dit geval moeten we ook weten wanneer het onderwerp eindigd en de waarde start. Dit kan met een **waarde scheider karakter** Dit werkt  precies zoals de start en stop karakters. Zoek een karaktere uit wat in heel enkel onderwerp en waarde terug kan komen en gebruik dit om de delen te scheiden.
 
 ### Het protocol van RocketLaunch
-In het geval van RocketLaunch zijn de volgende protocol karakters gekozen:
-- Start karakter: #
-- Stop karakter: %
-- Waarde scheider karakter: ;
+In het geval van RocketLaunch zijn de volgende **protocol karakters** gekozen:
+- Start karakter: **#**
+- Stop karakter: **%**
+- Waarde scheider karakter: **;**
+
+Nu moet er ook nog worden bepaald welke onderwerpen en welke waarden er gestuurd gaan worden. Om zo snel mogelijk de data over te sturen worden er geen hele zinnen gestuurd maar enkel een getal. Waneer de Arduino/Micro:Bit het getal als onderwerp ontvangt weet de code wat er moet gebeuren.
+
+#### Arduino verstuurd naar Micro:Bit
+| Onderwerp | Vertstuurd getal | Eerste meegestuurde waarde |
+| :--       | :-:              | :--                        |
+| Aantal spelers | 1 | 1: Als er alleen wordt gespeeld.<br>2: Als er met twee personen wordt gespeeld. |
+| Spel mode | 2 | 1: Speel tot het maximum aantal punten.<br>2: Score zo veel mogelijk punten binnen de tijd. |
+| Start het spel | 3 | Niks |
+| Stop het spel | 4 | Niks |
+
+#### Micro:Bit verstuurd naar Arduino
+| Onderwerp | Vertstuurd getal | Eerste meegestuurde waarde | Tweede meegestuurde waarde |
+| :--       | :-:              | :--                        | :--                        |
+| Doel geraakt | 1 | 1: Punten voor speler 1.<br>2: Punten voor speler 2. | De waarde van het geraakte doel. |
 
 <a name="Ontvang-enable signalen"></a>
 ## Ontvang-enable signalen
