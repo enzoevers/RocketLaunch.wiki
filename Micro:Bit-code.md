@@ -66,6 +66,17 @@ Deze zullen nu verder worden toegelicht
 
 <a name="LED ring aansturing en animaties"></a>
 ## LED ring aansturing en animaties
+Om te werken met LED strips moet als eerst een library worden geinstalleerd zoals beschreven in [Libraries-(bibliotheken)](#Libraries-(bibliotheken)).
+
+Als eerste moeten er vier LED strips worden gemaakt. Voor ieder doel één. Om redenen die in [Speler en doel management](#Speler en doel management) zullen worden uitgelegd krijgt iedere doel ook een eigen ID.
+
+Als eerste worden er in het "bij opstarten" blok twee variabelen gemaakt op het aantal leds per doel op te slaan. 
+
+![MicroBitLedStripLedCount](uploads/156ba042bba49f2f2355e0b0878fe43e/MicroBitLedStripLedCount.PNG)
+
+Deze variabelen worden daarna gebruikt om de LED strips te maken. Nadat de LED strip is gemaakt word er een 'rainbow' kleur naar de LED strip geschreven voor eerst de kleur aan te geven en daarna 'show' aan te roepen.
+
+![MicroBitCreateLedStripFunctie](uploads/cc42fa83144fe9d369777a8b68adad46/MicroBitCreateLedStripFunctie.PNG)
 
 <a name="Doel switch lezen"></a>
 ## Doel switch lezen
@@ -75,6 +86,8 @@ Deze zullen nu verder worden toegelicht
 RocketLaunch kan gespeeld worden met 1 of 2 spelers. Als er met 1 speler wordt gespeeld zijn alle doelen voor die ene speler. Wanneer er met 2 spelers wordt gespeeld zijn er twee doelen voor ieder speler.
 
 Wanneer een doel wordt geraakt moeten de LEDs een korte animatie uitvoeren en moet het punt worden verstuurd naar de Arduino. Aangezien dit voor elk doel hetzelfde is kan er gebruik worden gemaakt van functies om de code compact te houden. Hier is echter wel wat administratie voor nodig.
+
+...
 
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
