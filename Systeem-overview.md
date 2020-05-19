@@ -12,7 +12,7 @@
 # Arduino <--> Micro:Bit
 <a name="Signaaldraden"></a>
 ## Signaaldraden
-Tussen de Micro:Bit en Arduino lopen 4 signaaldraden. Twee daarvan zijn voor de **UART** communicatie (**U**niversal **A**synchronous **R**eceiver- **T**ransmitter) (de bovenste twee in de afbeelding hieronder). 
+Tussen de Micro:Bit en Arduino lopen 4 signaaldraden. Twee daarvan zijn voor de **UART** communicatie (**U**niversal **A**synchronous **R**eceiver- **T**ransmitter) (de bovenste twee in de afbeelding hieronder). De pin waar data van verzonden wordt is de **Tx** pin (van **T**ransmit). De pin waar data op ontvangen wordt is de **Rx** pin (van **R**eceive).
 
 De andere twee (de onderste twee in de afbeelding hieronder) zijn er om er voor de zorgen dat de Arduino/Micro:Bit alleen data stuurt naar de ander als de ander het ook kan ontvangen.
 
