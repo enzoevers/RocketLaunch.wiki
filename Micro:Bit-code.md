@@ -78,6 +78,10 @@ In de functies die de [LED animaties](#Animaties) uitvoeren zie je dan ook dat e
 
 Ook in het stukje van [Seriële communicatie](#Seriële communicatie) zie je dat deze functie wordt aangeroepen voordat een bericht wordt gemaakt en verzonden. Dit is zodat het bericht het juiste aantal gescoorde punten doorgeeft voor de juiste speler.
 
+TODO: beschrijf de hit FIFO
+
+![MicroBitHitFifo](uploads/19c795f86d470c974a23eb7e9f0d9646/MicroBitHitFifo.PNG)
+
 <a name="LED ring aansturing en animaties"></a>
 ## LED ring aansturing en animaties
 ### Initialiseren
