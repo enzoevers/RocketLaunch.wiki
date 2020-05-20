@@ -133,5 +133,9 @@ In de afbeelding hieronder zie je links dat het voltage kan schomellen wanneer e
 
 ![Pull-mechanisme](https://theoo.nl/Pull-up%20en%20pull-down%20weerstand/schema.png)
 
+Een pull-up zetten in Micro:Bit ziet er uit zoals hieronder. Voor elke pin die aangesloten is aan een doel switch is een pull-up gezet.
+
+<img src="uploads/fba7d74e593480b47d6fd0ffd7672377/MicroBitSwitchPullUpCode.PNG" alt="MicroBitSwitchPullUpCode" height="250px">
+
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
