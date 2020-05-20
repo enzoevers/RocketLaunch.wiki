@@ -8,9 +8,9 @@ Op deze pagina zal worden uitgelegd hoe de Micro:Bit is geprogrammeerd om in het
     - [Libraries (bibliotheken)](#Libraries-(bibliotheken))
     - [Code op de Micro:Bit zetten](#Code op de Micro:Bit zetten)
 - [Code](#Code)
+    - [Speler en doel management](#Speler en doel management)
     - [LED ring aansturing en animaties](#LED ring aansturing en animaties)
     - [Doel switch lezen](#Doel switch lezen)
-    - [Speler en doel management](#Speler en doel management)
     - [Seriële communicatie](#Seriële communicatie)
 
 <a name="Tools & libraries"></a>
@@ -57,12 +57,26 @@ Als je de MadeCode app van de Microsoft store gebruikt is het heel simpel om de 
 # Code
 
 De code van de Micro:Bit bestaat uit de volgende onderdelen:
+- [Speler en doel management](#Speler en doel management)
 - [LED ring aansturing en animaties](#LED ring aansturing en animaties)
 - [Doel switch lezen](#Doel switch lezen)
-- [Speler en doel management](#Speler en doel management)
 - [Seriële communicatie](#Seriële communicatie)
 
 Deze zullen nu verder worden toegelicht
+
+<a name="Speler en doel management"></a>
+## Speler en doel management
+RocketLaunch kan gespeeld worden met 1 of 2 spelers. Als er met 1 speler wordt gespeeld zijn alle doelen voor die ene speler. Wanneer er met 2 spelers wordt gespeeld zijn er twee doelen voor ieder speler.
+
+Wanneer een doel wordt geraakt moeten de LEDs een korte animatie uitvoeren en moet het punt worden verstuurd naar de Arduino. Aangezien dit voor elk doel hetzelfde is kan er gebruik worden gemaakt van functies om de code compact te houden. Voor meer informatie hierover zie het stulkje [LED ring aansturing en animaties](#LED ring aansturing en animaties). Hier is echter wel wat administratie voor nodig. 
+
+De functie die je hieronder ziet regelt de administratie. Elke doel heeft zijn eigen ID. Dit ID wordt meegegeven aan de functie als argument. Deze functie wordt altijd aangeroepen voordat er iets met een doel gedaan wordt. Op basis van de meegegeven ID worden namelijk een aantal globale variabelen gezet zoals de kleur van de LEDs en het aantal punten.
+
+![MicroBitSetCurrentTargetFunctie](uploads/44796f3ac93393b33acf555fd90a7502/MicroBitSetCurrentTargetFunctie.PNG)
+
+In de functies beschreven in [LED ring aansturing en animaties](#LED ring aansturing en animaties) zie je dan ook dat er als eerste de SetCurrentTarget functie wordt aangeroepen met het ID van een bepaald doel.
+
+Ook in het stukje van [Seriële communicatie](#Seriële communicatie) zie je dat deze functie wordt aangeroepen voordat een bericht wordt gemaakt en verzonden. Dit is zodat het bericht het juiste aantal gescoorde punten doorgeeft voor de juiste speler.
 
 <a name="LED ring aansturing en animaties"></a>
 ## LED ring aansturing en animaties
@@ -108,14 +122,6 @@ Wanneer een doel is geraakt wordt de volgende functie uitgevoerd voor alleen het
 
 <a name="Doel switch lezen"></a>
 ## Doel switch lezen
-
-<a name="Speler en doel management"></a>
-## Speler en doel management
-RocketLaunch kan gespeeld worden met 1 of 2 spelers. Als er met 1 speler wordt gespeeld zijn alle doelen voor die ene speler. Wanneer er met 2 spelers wordt gespeeld zijn er twee doelen voor ieder speler.
-
-Wanneer een doel wordt geraakt moeten de LEDs een korte animatie uitvoeren en moet het punt worden verstuurd naar de Arduino. Aangezien dit voor elk doel hetzelfde is kan er gebruik worden gemaakt van functies om de code compact te houden. Hier is echter wel wat administratie voor nodig.
-
-...
 
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
