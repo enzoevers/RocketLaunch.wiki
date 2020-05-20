@@ -123,6 +123,15 @@ Wanneer een doel is geraakt wordt de volgende functie uitgevoerd voor alleen het
 
 <a name="Doel switch lezen"></a>
 ## Doel switch lezen
+Het doel mechanisme bestaat uit twee aluminium vellen die tegen elkaar aan komen als er op geschoten wordt. Wat dit voor de elektronica betekend is dat het een open circuit is wanneer het doel niet is geraakt/ingedrukt (de aluminium contacten raken elkaar niet aan) en een gesloten circuit wanneer het doel is geraakt (de aluminium contacten raken elkaar aan).
+
+Een open circuit kan er echter voor zorgen dat het signaal naar de pin die leest of het doel is geraakt **floating** is. Dit wil zeggen dat je niet met zekerheid kan zeggen welk voltage er op een bepaald moment op de pin staat als het circuit open is.
+
+Om dit op te lossen gebruiken we het **pull-up** mechanisme. Dit zorgt er voor dat we met zekerheid kunnen zeggen wat het voltage op de pin is wanneer het doel een open circuit is.
+
+In de afbeelding hieronder zie je links dat het voltage kan schomellen wanneer er een compleet open circuit is. De andere twee zijn het pull-down (middelste) en pull-up (rechts)(gebruikt in RocketLaunch) mechanisme. Beide zorgen er voor dat je weet welk voltage er op een pin staat in een deels open circuit.
+
+![Pull-mechanisme](https://theoo.nl/Pull-up%20en%20pull-down%20weerstand/schema.png)
 
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
