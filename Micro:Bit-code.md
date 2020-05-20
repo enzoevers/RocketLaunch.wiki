@@ -176,17 +176,18 @@ Omdat we kunnen zien dat ruis heel snel heen en weer gaat (het heeft een hoge fr
 
 ![DebounceFlow](uploads/bc99784fe39b3fb2565c2c6b3230bf34/DebounceFlow.png)
 
-In Micro:Bit software kan dit er zo uit zien.
+In Micro:Bit software kan dit er zo uit zien voor één van de doelen:
+
+![MicroBitDebounceTargetBigTopLeftFunctie](uploads/4996bbcbcaadab4e54d2c1e02a21ad56/MicroBitDebounceTargetBigTopLeftFunctie.PNG)
+
 - Als eerste wordt gekeken wat de huidige waarde van het signaal is.
 - Er wordt gekeken of de dit verschilt met de vorige lezing.
 - Als er inderdaad een verschil is dan:
-    - Woredt de huidige tijd opgeslagen.
+    - Wordt de huidige tijd opgeslagen.
     - Wordt de huidige signaal waarde als nieuwe vorige waarde opgeslagen. Dit zorgt er voor dat de volgende keer de tijd niet wordt aangepast (als het signaal in ieder geval niet veranderdt).
     - Wordt de variabel "PointTargetBigTopLeftRecorded" naar 0/false gereset. Dit wordt gebruikt om maar één punt te tellen per indrukking.
     - Daarna wordt gekeken of het punt al is geregristreerd doormiddel van de "PointTargetBigTopLeftRecorded" variabel, Wordt er gekeken of het signaal lang genoeg hetzelfde is gebleven en wordt er gekeken of het signaal 0 is (0 betekend ingedrukt).
     - Als alle er aan alle criteria van het vorige punt wordt voldaan kan het punt in de wachtrij worden gezet en wordt de "PointTargetBigTopLeftRecorded" variabel naar 1/true gezet. Er zal nu geen punt meer worden geregristreerd voor dit doel totdat de knop/switch in het doel weer los is. 
-
-![MicroBitDebounceTargetBigTopLeftFunctie](uploads/4996bbcbcaadab4e54d2c1e02a21ad56/MicroBitDebounceTargetBigTopLeftFunctie.PNG)
 
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
