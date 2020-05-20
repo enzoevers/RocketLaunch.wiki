@@ -74,7 +74,7 @@ De functie die je hieronder ziet regelt de administratie. Elke doel heeft zijn e
 
 ![MicroBitSetCurrentTargetFunctie](uploads/44796f3ac93393b33acf555fd90a7502/MicroBitSetCurrentTargetFunctie.PNG)
 
-In de functies beschreven in [LED ring aansturing en animaties](#LED ring aansturing en animaties) zie je dan ook dat er als eerste de SetCurrentTarget functie wordt aangeroepen met het ID van een bepaald doel.
+In de functies die de [LED animaties](#Animaties) uitvoeren zie je dan ook dat er als eerste de SetCurrentTarget functie wordt aangeroepen met het ID van een bepaald doel. Op deze manier weet het programma hoeveel LEDs er op het doel zitten en welke kleur ze moeten krijgen.
 
 Ook in het stukje van [Seriële communicatie](#Seriële communicatie) zie je dat deze functie wordt aangeroepen voordat een bericht wordt gemaakt en verzonden. Dit is zodat het bericht het juiste aantal gescoorde punten doorgeeft voor de juiste speler.
 
@@ -93,6 +93,7 @@ Deze variabelen worden daarna gebruikt om de LED strips te maken. Nadat de LED s
 
 ![MicroBitCreateLedStripFunctie](uploads/cc42fa83144fe9d369777a8b68adad46/MicroBitCreateLedStripFunctie.PNG)
 
+<a name="Animaties"></a>
 ### Animaties
 Iedere doel/LED strip kent drie animatie:
 
