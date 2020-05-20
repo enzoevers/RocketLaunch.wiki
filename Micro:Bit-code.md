@@ -155,14 +155,18 @@ Bounce is ruis op in een signaal wanneer je een knop indrukt of loslaat zoals hi
 
 Het is belangrijk om te bedenken dat een digitaal signaal alleen laag en hoog / 0 en 1 / 0V en 3.3V. Vooral dat laatste is belangrijk. Het voltage. **Ergens tussen 0V en 3.3V moet bepaald worden wanneer het signaal 0 is en wanneer het 1 is**. De 'bounce' ruis van een knop kan een aantal keer over deze grens gaan waardoor het lijkt alsof de knop meerdere keren is ingedrukt.
 
-De simpelste manier het meeste van deze ruis weg te nemen is om een condensator (zie hieronder) parallel tussen het signaal en ground te plaatsen. 
+De simpelste manier het meeste van deze ruis weg te nemen is om een condensator (zie hieronder) parallel tussen het signaal en ground (0V) te plaatsen Zoals je hieronder ziet. 
 
-<img src="https://upload.wikimedia.org/wikipedia/commons/2/28/Electronic-Component-Elec-Capacitors.jpg" alt="Condensator" height="250px">
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/28/Electronic-Component-Elec-Capacitors.jpg" alt="Condensator" height="200px">
 <a href="https://www.youtube.com/watch?v=fMZb9fl21DU&feature=youtu.be">
 <img src="uploads/033185b4d7aaee6664325e48f4e77f15/InkedParallelCondensatorMiniRockertLaunch_LI_Crop.jpg" alt="ParallelCondensatorMiniRockertLaunch" height="400px">
 </a>
 
 ![ParallelCapacitor](uploads/9ae4667cbb3425caa7af2191c2583e14/ParallelCapacitor.png)
+
+Een condensator is een soort van batterijtje dat heel snel kan opladen en ontladen. Dit helpt om ruis af te vlakken en dus het probleem van de debounce the verkleinen. Dit zie je ook in de metingen van de oscilloscope hieronder.
+
+![ParallelCapacitor_Scope](uploads/796aa24b583eb8729a35bfbc8b37cf04/ParallelCapacitor_Scope.png)
 
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
