@@ -123,6 +123,7 @@ Wanneer een doel is geraakt wordt de volgende functie uitgevoerd voor alleen het
 
 <a name="Doel switch lezen"></a>
 ## Doel switch lezen
+### Signaal waarden
 Het doel mechanisme bestaat uit twee aluminium vellen die tegen elkaar aan komen als er op geschoten wordt. Wat dit voor de elektronica betekend is dat het een open circuit is wanneer het doel niet is geraakt/ingedrukt (de aluminium contacten raken elkaar niet aan) en een gesloten circuit wanneer het doel is geraakt (de aluminium contacten raken elkaar aan).
 
 Een open circuit kan er echter voor zorgen dat het signaal naar de pin die leest of het doel is geraakt **floating** is. Dit wil zeggen dat je niet met zekerheid kan zeggen welk voltage er op een bepaald moment op de pin staat als het circuit open is.
@@ -136,6 +137,27 @@ In de afbeelding hieronder zie je links dat het voltage kan schomellen wanneer e
 Een pull-up zetten in Micro:Bit ziet er uit zoals hieronder. Voor elke pin die aangesloten is aan een doel switch is een pull-up gezet.
 
 <img src="uploads/fba7d74e593480b47d6fd0ffd7672377/MicroBitSwitchPullUpCode.PNG" alt="MicroBitSwitchPullUpCode" height="250px">
+
+Wat dit betekent is dat het signaal op de pin altijd hoog is als het doel niet is geraakt/ingedrukt. Wanneer het doel is geraakt/ingedrukt komt wordt het signaal op de pin laag. Om te weten of een knop is geraakt moet er dus gekeken worden of het signaal van hoog naar laag is gegaan en daarna weer omhoog.
+
+Het signaal van het raken van een doel zou er dus zo uit moeten zien. Je ziet hier het voltage van het signaal dat de Micro:Bit binnenkrijgt. Als de Micro:Bit dit binnenkrijgt weet het dat een speler heeft gescoord.
+
+![MetCondensatorMetKnopOpBreadboard](uploads/254b818444a13f10880caeca4a8d428e/MetCondensatorMetKnopOpBreadboard.png)
+
+Dit soort signalen kan je meten met een oscilloscope. Dit is een meetinstrument waarmee je voltages met heel veel detail kan meten. We zullen de oscilloscope in het volgende stukje gebruiken om een probleem op te lossen.
+
+<img src="uploads/7cf520e844dcb0524c8f3fe62d2ab41e/SDS1204X-E.png" alt="SDS1204X-E" height="250px">
+
+### Debounce
+Bounce is ruis op in een signaal wanneer je een knop indrukt of loslaat zoals hieronder te zien. 
+
+<img src="https://i0.wp.com/embedds.com/wp-content/uploads/2013/08/button_bounce.jpeg?ssl=1" alt="bounce">
+
+Het is belangrijk om te bedenken dat een digitaal signaal alleen laag en hoog / 0 en 1 / 0V en 3.3V. Vooral dat laatste is belangrijk. Het voltage. **Ergens tussen 0V en 3.3V moet bepaald worden wanneer het signaal 0 is en wanneer het 1 is**. De 'bounce' ruis van een knop kan een aantal keer over deze grens gaan waardoor het lijkt alsof de knop meerdere keren is ingedrukt.
+
+De simpelste manier het meeste van deze ruis weg te nemen is om een condensator parallel tussen het signaal en ground te plaatsen
+
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/28/Electronic-Component-Elec-Capacitors.jpg" alt="Condensator" height="300px">
 
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
