@@ -79,7 +79,8 @@ In de functies die de [LED animaties](#Animaties) uitvoeren zie je dan ook dat e
 
 Ook in het stukje van [Seriële communicatie](#Seriële communicatie) zie je dat deze functie wordt aangeroepen voordat een bericht wordt gemaakt en verzonden. Dit is zodat het bericht het juiste aantal gescoorde punten doorgeeft voor de juiste speler.
 
-### Score buffer (FIFO)
+
+### Score buffer
 Wanneer een doel is geraakt dan moet dit punt worden doorgestuurd naar de Arduino. Om dit te doen is er een First In First Out (FIFO) buffer gemaakt. Eerder in deze wiki is al uitgelegd waarom het [ontvang-enable](systeem-werking#Ontvang-enable signalen) signalen tussen the Micro:Bit en Arduino zitten. Dit was omdat de microprocessoren tijdens het aansturen van de LED strips geen ontvangen data kunnen opslaan wat dus verloren gaat.
 
 De FIFO zorgt er voor dat alle punten die worden gemaakt door de spelers met zekerheid aankomen bij de Arduino. Wanneer een doel wordt geraakt wordt het ID van dat doel in de FIFO buffer gezet. Meer hierover lees je [hier](#software-oplossing).
@@ -202,5 +203,40 @@ In Micro:Bit software kan dit er zo uit zien voor één van de doelen:
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
 ### Verzenden
+Wanneer een doel is geraakt moet dit naar de Arduino worden vestuurd. Dit gaat via een serieel protocol (UART). Voor meer informatie over hoe UART werkt (binnen RocketLaunch) lees het stukje [Communicatie Arduino <--> Micro:Bit op de Systeem werking pagina](systeem-werking#Communicatie Arduino-Micro:Bit).
+
+Om de data snel te verzenden wordt gebruik gemaakt van een stukje JavaScipt code. Je kan naar JavaScript switchen door boven aan in je project op JavaScipt te klikken. 
+
+![MakeCodeBlokkenEnJavaScript](uploads/f08de48367deaf5526b8e77080084800/MakeCodeBlokkenEnJavaScript.PNG)
+
+![MicroBitSendHitOverSerialFunctieJavaScript](uploads/812df751d846baf3a920d143bddefe2a/MicroBitSendHitOverSerialFunctieJavaScript.PNG)
+
+Als je nu weer terug gaat naar de blokken zie je dat elke lijn die je in JavaScript heb geschreven grijs is. Het laatste blokje ("serial schrijg buffer") is echter niet grijs. Dit komt omdat deze te vinden is in het "Serieel" tabje onder "Geavanceerd". In het stukje [Score buffer](#score-buffer) zie je hoe deze functie wordt gebruikt.
+
+![MicroBitSendHitOverSerialFunctie](uploads/807e6701d9e3f47727178863970f3d3e/MicroBitSendHitOverSerialFunctie.PNG)
 
 ### Ontvangen
+Het ontvangen van data bestaat uit twee onderdelen.
+1. De data tussen een start en stop karakter inlezen.
+2. De ontvangen data analyseren om te weten wat er is ontvangen.
+
+Voor beide stappen is een protocol nodig. Het Protocol van RocketLaunch is uitgelegd in [Communicatie Arduino <--> Micro:Bit op de Systeem werking pagina](systeem-werking#Communicatie Arduino-Micro:Bit).
+
+Voor RocketLaunch is **#** het start karakter en **%** het stop karakter. In de code hieronder wordt dus gekeken wanneer er een **#** karakter binnenkomt. Vanaf het moment dat dit is binnengekomen wordt alle ontvangen data opgeslagen totdat er een **%** karakter binnenkomt. Wanneer dit wordt ontvangen weet de Micro:Bit dat het alle tot nu toe ontvangen data moet gaan analyseren.
+
+![MicroBitSerieelOntvangenMetProtocol](uploads/49aa03e66dab90fb31b614be451cf56e/MicroBitSerieelOntvangenMetProtocol.PNG)
+
+Het analyseren gebeurt met de code hieronder. Als we kijken naar het [protocol](systeem-werking#het-protocol-van-rocketlaunch) van RocketLaunch zien we dat een onderwerp altijd maar 1 karakter is. Om het voor onszelf makkelijk te maken nemen we dus simpelweg het eerste karakter van de ontvangen data en gebruiken dit als onderwerp. Van te voren zijn er al variabelen gemaakt die het duidelijk maken welk getal hoort bij welk onderwerp.
+
+![MicroBitSerialReceiveSubjects](uploads/145e11f0f9989d14079375fe1ecd6900/MicroBitSerialReceiveSubjects.PNG)
+
+Als we dus het eerste karakter hebben opgeslagen in de ReceivedSubjectByte variabel kunnen we gaan kijken welk onderwerp is ontvangen. Het is belangrijk om te bedenken dat we karakter (dus tekst) binnen hebben gekregen. twerijl de onderwerp-variabelen getallen zijn. Om van de getallen ook een karakter te maken moeten het het '**tekst van karaktercode**' blokje gebruiken. Op deze manier kunnen de verschillende onderwerpen van het protocol worden vergeleken met het ontvangen onderwerp.
+
+![MicroBitParseStringFunctie](uploads/b3dc6fbd0467ecad7b12021014c9900f/MicroBitParseStringFunctie.PNG)
+
+### Ontvang-enable signaal
+Zoals als uitgelegd in het stukje [Communicatie Arduino <--> Micro:Bit op de Systeem werking pagina](systeem-werking#Communicatie Arduino-Micro:Bit) wordt er gebruik gemaakt van een ontvang-enable signaal. De twee functies die je hieronder ziet worde gebruikt wanneer je LED strips worden aangestuurd zoals te zien in de code onder het kopje [Score buffer](#score-buffer).
+
+Voordat de LED strip wordt aangestuurd wordt het signaal naar 0 gezet zodat de Arduino weet dat het geen data moet gaan verzenden. Als de LED strip is aangestuurd kan de communicatie weer geenabled worden door het signaal naar 1 te zetten.
+
+<img src="uploads/f06751d974e0e3191f1fc2ff29e99df2/MicroBitEnableDisableCommunicationFunctie.PNG" alt="MicroBitEnableDisableCommunicationFunctie" height="250px">
