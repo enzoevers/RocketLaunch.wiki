@@ -13,9 +13,10 @@ Op deze pagina zal worden uitgelegd hoe de Micro:Bit is geprogrammeerd om in het
     - [Doel switch lezen](#Doel switch lezen)
     - [Seriële communicatie](#Seriële communicatie)
 
-<details> 
 <a name="Tools & libraries"></a>
-<summary><h1>Tools & libraries<h1></summary>
+# Tools & libraries
+<details> 
+<summary>Click to expand</summary>
 
 <a name="Tools"></a>
 ## Tools
@@ -56,9 +57,10 @@ Als je de MadeCode app van de Microsoft store gebruikt is het heel simpel om de 
 ![InkedMakeCodeLeegProject_DownloadCode_LI_Crop](uploads/dcbef427090aa4f47a881194ed8057df/InkedMakeCodeLeegProject_DownloadCode_LI_Crop.jpg)
 </details>
 
-<details>
 <a name="Code"></a>
-<summary><h1>Code</h1></summary>
+# Code
+<details>
+<summary>Click to expand</summary>
 
 De code van de Micro:Bit bestaat uit de volgende onderdelen:
 - [Speler en doel management](#Speler en doel management)
