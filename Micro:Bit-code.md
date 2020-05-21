@@ -232,6 +232,8 @@ Het analyseren gebeurt met de code hieronder. Als we kijken naar het [protocol](
 
 Als we dus het eerste karakter hebben opgeslagen in de ReceivedSubjectByte variabel kunnen we gaan kijken welk onderwerp is ontvangen. Het is belangrijk om te bedenken dat we karakter (dus tekst) binnen hebben gekregen. twerijl de onderwerp-variabelen getallen zijn. Om van de getallen ook een karakter te maken moeten het het '**tekst van karaktercode**' blokje gebruiken. Op deze manier kunnen de verschillende onderwerpen van het protocol worden vergeleken met het ontvangen onderwerp.
 
+Wanneer het onderwerp 'PlayerCount' is dan weten we van het protocol dat er een waarde bij hoort (de hoeveelheid spelers). Normaal gesproken zou je in de ontvangen data eerst nog zoeken naar het waarde-scheider karakter. Echter weten we bij dit protocol dat de waarde bij dit onderwerp altijd het derde karakter (index 2) is. Daarom wordt er gekeken of het karakter op index 2 een waarde heeft van 1 of 2. Op basis hiervan wordt het aantal spelers ingesteld.
+
 ![MicroBitParseStringFunctie](uploads/b3dc6fbd0467ecad7b12021014c9900f/MicroBitParseStringFunctie.PNG)
 
 ### Ontvang-enable signaal
