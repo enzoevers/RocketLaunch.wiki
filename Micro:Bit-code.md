@@ -66,6 +66,7 @@ Deze zullen nu verder worden toegelicht
 
 <a name="Speler en doel management"></a>
 ## Speler en doel management
+### Doel selectie
 RocketLaunch kan gespeeld worden met 1 of 2 spelers. Als er met 1 speler wordt gespeeld zijn alle doelen voor die ene speler. Wanneer er met 2 spelers wordt gespeeld zijn er twee doelen voor ieder speler.
 
 Wanneer een doel wordt geraakt moeten de LEDs een korte animatie uitvoeren en moet het punt worden verstuurd naar de Arduino. Aangezien dit voor elk doel hetzelfde is kan er gebruik worden gemaakt van functies om de code compact te houden. Voor meer informatie hierover zie het stulkje [LED ring aansturing en animaties](#LED ring aansturing en animaties). Hier is echter wel wat administratie voor nodig. 
@@ -78,8 +79,13 @@ In de functies die de [LED animaties](#Animaties) uitvoeren zie je dan ook dat e
 
 Ook in het stukje van [Seriële communicatie](#Seriële communicatie) zie je dat deze functie wordt aangeroepen voordat een bericht wordt gemaakt en verzonden. Dit is zodat het bericht het juiste aantal gescoorde punten doorgeeft voor de juiste speler.
 
-TODO: beschrijf de hit FIFO
+### Score buffer (FIFO)
+Wanneer een doel is geraakt dan moet dit punt worden doorgestuurd naar de Arduino. Om dit te doen is er een First In First Out (FIFO) buffer gemaakt. Eerder in deze wiki is al uitgelegd waarom het [ontvang-enable](systeem-werking#Ontvang-enable signalen) signalen tussen the Micro:Bit en Arduino zitten. Dit was omdat de microprocessoren tijdens het aansturen van de LED strips geen ontvangen data kunnen opslaan wat dus verloren gaat.
 
+De FIFO zorgt er voor dat alle punten die worden gemaakt door de spelers met zekerheid aankomen bij de Arduino. Wanneer een doel wordt geraakt wordt het ID van dat doel in de FIFO buffer gezet. Meer hierover lees je [hier](#software-oplossing).
+
+In de afbeelding hieronder zie je in het 'de hele tijd' blok dat er eerste voor alle doelen wordt gekeken of het geraakt is. Daarna wordt er gekeken of er nieuwe punten zijn in de FIFO buffer zijn gekomen. Dan wordt er ook gekeken of de Arduino nieuwe data kan ontvangen (door te kijken of het signaal of pin P3 hoog is). Als dat zo is dan wordt de eerste in de rij (het oudste punt) er uit gehaald. Vervolgens wordt de [SetCurrentTarget functie](#doel-selectie) aangeroepen met wat er in de FIFO buffer stond, wordt het punt naar de Arduino verstuurd en wordt de animatie op de LED ring uitgevoerd.
+ 
 ![MicroBitHitFifo](uploads/19c795f86d470c974a23eb7e9f0d9646/MicroBitHitFifo.PNG)
 
 <a name="LED ring aansturing en animaties"></a>
