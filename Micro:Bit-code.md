@@ -201,3 +201,6 @@ In Micro:Bit software kan dit er zo uit zien voor één van de doelen:
 
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
+### Verzenden
+
+### Ontvangen
