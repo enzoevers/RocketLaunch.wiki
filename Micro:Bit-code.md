@@ -13,8 +13,10 @@ Op deze pagina zal worden uitgelegd hoe de Micro:Bit is geprogrammeerd om in het
     - [Doel switch lezen](#Doel switch lezen)
     - [Seriële communicatie](#Seriële communicatie)
 
+<details> 
 <a name="Tools & libraries"></a>
-# Tools & libraries
+<summary><h1>Tools & libraries<h1></summary>
+
 <a name="Tools"></a>
 ## Tools
 Voor dit project is de tool [MakeCode](https://www.microsoft.com/en-us/p/makecode-for-micro-bit/9pjc7sv48lcx?activetab=pivot:overviewtab) gebruikt.
@@ -27,7 +29,7 @@ MakeCode kan je zowel in de browser als in een app gebruiken. We raden aan het v
 ## Libraries (bibliotheken)
 Een library (bibliotheek) is een stuk code die door iemand is geschreven zodat jij het makkelijk kan gebruiken. Vergelijk het met een een echte bibliotheek waar de boeken hebt met allerlei informatie die al voor jou is geschreven/uitgezocht.
 
-De library die voor de Micro:Bit wordt gebruikt is de [neopixel](https://makecode.microbit.org/pkg/microsoft/pxt-neopixel) library. Deze Library maakt het makkelijk om de LED strips op de doelen aan te sturen. Meer hierover lees je onder het kopje [LED ring aansturing](#LED-ring-aansturing).
+De library die voor de Micro:Bit wordt gebruikt is de [neopixel](https://makecode.microbit.org/pkg/microsoft/pxt-neopixel) library. Deze Library maakt het makkelijk om de LED strips op de doelen aan te sturen. Meer hierover lees je onder het kopje [LED ring aansturing](#LED ring aansturing en animaties).
 
 Om de deze library te installeren open je in een nieuw project eerst het tabje "Geavanceerd" en klikt daarna op "Uitbreidingenn".
 
@@ -52,9 +54,11 @@ Als je de MadeCode app van de Microsoft store gebruikt is het heel simpel om de 
 2. Klik op de Download knop linksonder in de MakeCode editor
 
 ![InkedMakeCodeLeegProject_DownloadCode_LI_Crop](uploads/dcbef427090aa4f47a881194ed8057df/InkedMakeCodeLeegProject_DownloadCode_LI_Crop.jpg)
+</details>
 
+<details>
 <a name="Code"></a>
-# Code
+<summary><h1>Code</h1></summary>
 
 De code van de Micro:Bit bestaat uit de volgende onderdelen:
 - [Speler en doel management](#Speler en doel management)
@@ -242,3 +246,4 @@ Zoals als uitgelegd in het stukje [Communicatie Arduino <--> Micro:Bit op de Sys
 Voordat de LED strip wordt aangestuurd wordt het signaal naar 0 gezet zodat de Arduino weet dat het geen data moet gaan verzenden. Als de LED strip is aangestuurd kan de communicatie weer geenabled worden door het signaal naar 1 te zetten.
 
 <img src="uploads/f06751d974e0e3191f1fc2ff29e99df2/MicroBitEnableDisableCommunicationFunctie.PNG" alt="MicroBitEnableDisableCommunicationFunctie" height="250px">
+</details>
