@@ -1,4 +1,4 @@
-![microbit-front](uploads/f9dc9c6daa316bc3cd6d446cc65dfdb2/microbit-front.png)
+<img src="uploads/f9dc9c6daa316bc3cd6d446cc65dfdb2/microbit-front.png" alt="microbit-front" height="250px">
 
 Op deze pagina zal worden uitgelegd hoe de Micro:Bit is geprogrammeerd om in het RocketLaunch spel te werken. De beschrijving van de code is opgedeeld in verschillende onderdelen. Op deze manier kan je de beschrijving van bijveerbeeld de LED aansturing gebruiken voor een eigen project.
 
