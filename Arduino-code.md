@@ -1,20 +1,22 @@
 # Content
 - [Tools & libraries](#Tools & libraries)
-    - [Tools](#tools)
-    - [Libraries](#libraries)
+    - [Tools](#Tools)
+    - [Libraries](#Libraries)
 - [Code](#Code)
-    - [Overview](#overview)
-    - [Scorebord aansturing](#scorebord-aansturing)
-    - [Seriële communicatie](#seriële-communicatie)
-    - [Speler management](#speler-management)
+    - [Overview](#Overview)
+    - [Scorebord aansturing](#Scorebord aansturing)
+    - [Seriële communicatie](#Seriële communicatie)
+    - [Speler management](#Speler management)
 
 <a name="Tools & libraries"></a>
 # Tools & libraries
 <details> 
 <summary>Klik om uit te vouwen</summary>
 
+<a name="Tools"></a>
 ## Tools
 
+<a name="Libraries"></a>
 ## Libraries
 
 </details>
@@ -24,13 +26,16 @@
 <details> 
 <summary>Klik om uit te vouwen</summary>
 
+<a name="Overview"></a>
 ## Overview
 
+<a name="Scorebord aansturing"></a>
 ## Scorebord aansturing
 
+<a name="Seriële communicatie"></a>
 ## Seriële communicatie
 
+<a name="Speler management"></a>
 ## Speler management
-
 
 </details>
