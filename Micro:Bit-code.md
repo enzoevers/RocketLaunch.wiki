@@ -16,7 +16,7 @@ Op deze pagina zal worden uitgelegd hoe de Micro:Bit is geprogrammeerd om in het
 <a name="Tools & libraries"></a>
 # Tools & libraries
 <details> 
-<summary>Click to expand</summary>
+<summary>Klik om uit te vouwen</summary>
 
 <a name="Tools"></a>
 ## Tools
@@ -60,7 +60,7 @@ Als je de MadeCode app van de Microsoft store gebruikt is het heel simpel om de 
 <a name="Code"></a>
 # Code
 <details>
-<summary>Click to expand</summary>
+<summary>Klik om uit te vouwen</summary>
 
 De code van de Micro:Bit bestaat uit de volgende onderdelen:
 - [Speler en doel management](#Speler en doel management)
