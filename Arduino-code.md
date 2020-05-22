@@ -17,9 +17,23 @@
 
 <a name="Tools"></a>
 ## Tools
+Voor RocketLaunch is de [Arduino IDE](https://www.arduino.cc/en/Main/Software) (Integrated Development Environment) gebruikt.
+
+![ArduinoIdeLeeg](uploads/a8c52433608611dbfbb12dd46d276d8b/ArduinoIdeLeeg.PNG)
 
 <a name="Libraries"></a>
 ## Libraries
+Voor RocketLaunch is de [FastLED](http://fastled.io/) libary gebruikt. Deze library is te downloaden via de Arduino IDE door de klikken op **Schets > Bibliotheek gebruiken > Bibliotheken beheren**. Daarna zie je het venster zoals hieronder. Zoek naar FastLED. Wanneer je deze in de lijst hebt gevonden installeer je de library.
+
+![IdeBibliotheekBeheren](uploads/32c4ae576033e3cdf0b69ee61af93f0f/IdeBibliotheekBeheren.PNG)
+
+Om de FastLed library te gebruiken voeg je boven aan je code de volgende regel toe:
+
+```cpp
+#include <FastLED.h>
+```
+
+Voorbeelden van het gebruik van de Library zijn te vinden in **Bestand > Voorbeelden > FastLED**. Het kan zijn dat je de Arduino IDE opnieuw moet openen na het installeren van de library om de voorbeelden te kunnen zien.
 
 </details>
 
