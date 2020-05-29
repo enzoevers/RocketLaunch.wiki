@@ -59,7 +59,7 @@ De klas **RocketLaunch** zit aan de top en houd zorgt er voor dat de data van de
 ## Seriële communicatie
 ![ClassDiagram_Communicatie](uploads/0f8d325cf370b9655e34343f71edc242/ClassDiagram_Communicatie.png)
 
-### Low-level en High-level
+### Low-level en High-level code
 Voor de Seriële communnicatie wordt gebruik gemaakt van een *low-level* data handler en een *high-level* data handler. Deze levels hebben niks met moeilijkheid te maken, maar met hoe dicht ze op de hardware werken. Hoe dichter op de hardware, hoe lager level.
 
 In de low-level code (de **SerialCom** klasse) wordt de ontvangen data ingelezen. Er wordt gezocht naar het begin en einde van een bericht met de *start en stop karakters* (meer info hierover is te vinden op de [Systeem werking](systeem-werking#het-protocol-van-rocketlaunch) pagina). Wat er in dit bericht staat is voor de **SerialCom** klasse niet interessant.
@@ -83,6 +83,64 @@ Als het spel gestart moet worden dan leest de Arduino of the switch voor het aan
 <a name="Scorebord aansturing"></a>
 ## Scorebord aansturing
 ![ClassDiagram_Scoreboard](uploads/ec4c777cc94017019314d6fb29ce4e17/ClassDiagram_Scoreboard.png)
+
+Het aansturen van het scorebord is het grootste deel van de code op de Arduino. De LED matrix die je hieronder ziet wordt gebruikt voor het scorebord. Eigenlijk is deze matrix een opgevouwen LED strip zoals onder de afbeelding is te zien. De pijlen die je daar ziet geven aan hoe de LED strip loopt.
+
+![WS2812BFLEX-32X8_3-1000x1000](uploads/95f9c3b3f5cc98938bdc444eda48f1c6/WS2812BFLEX-32X8_3-1000x1000.jpg)
+
+```
+//     c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c
+//     0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 2 3 3
+//     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+//     - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+// r0 |0 → ↓                                                          |
+// r1 |↓ ↑ ↓                                                          |
+// r2 |↓ ↑ ↓                                                          |
+// r3 |↓ ↑ ↓                                                          |
+// r4 |↓ ↑ ↓                                                          |
+// r5 |↓ ↑ ↓                                                          |
+// r6 |↓ ↑ ↓                                                          |
+// r7 |7 ↑ →                                                          |
+//     - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+```
+Wat dit betekent is dat er eerste een berekening gedaan moet worden om van een bepaalde X en Y coördinaat (2D) naar een 1D index te gaan.
+
+Als je het ledje op rij (Y) 3 en kolom (X) 0 wilt aansturen zal je index 3 van de LED strip moeten hebben. Wil je het LEDje op rij (Y) 3 en kolom (X) 1 aansturen, dan zal je index 12 van de LED strip moeten hebben.
+
+Voor de configuratie van de LED matrix zoals die van RocketLaunch is de volgende berekening nodig zoals hieronder is te zien. Als eerst wordt gekeken hoeveel LEDjes er in ieder voor de aan te sturen LED zitten. Dit wordt gedaan door:
+
+1. De geselecteerde kolom te vermenigvuldigen met het aantal rijen in een kolom.
+    - Dit kan omdat de index altijd bij 0 begint. Als je een LEDje in de tweede kolom (index 1) wilt aansturen dan zijn er in ieder geval 8 LEDjes (1 * 8) voor in de eerdere kolommen (aangezien een kolom 8 rijen heeft). Als je een LEDje in de derde kolom (index 2) dan zijn er in ieder geval 16 LEDjes (2 * 8) voor in de eerdere kolommen. En als je iets in de eerste kolom (index 0) wilt aansturen zijn er in ieder geval 0 LEDjes (0 * 8) voor in de eerdere kolommen.
+2. Omdat bij even kolommen de LEDjes bovenaan beginnen en bij oneven kolommen onderaaan, kan er een if-statement worden gebruikt. Als een kolom even is dat wordt de gekozen rij gewoon opgeteld bij de index die berekend was in stap 1. Bij een oneven kolom wordt het omgekeerde gedaan. Als een LEDje op rij 3 aangestuurd moet worden in kolom 1 (oneven kolom) dan wordt het verschil tussen de gekozen rij en de hoogste rij index berekend. Voor dit verschil bij de berekende index van stap 1 op te tellen krijg de juiste index van de X en Y coördinaten.
+
+Voorbeelden (in ieder kolom zitten 8 rijen):
+- X=0, Y=0 -> index = 0
+    1. index = X * 8 = 0 * 8 = 0
+    2. Is X (0) even? Ja. -> index = index + Y = 0 + 0 = 0
+- X=1, Y=0 -> index = 15
+    1. index = X * 8 = 1 * 8 = 8
+    2. Is X (1) even? Nee. -> index = index + ((8 - 1) - Y) = 8 + (7 - 0) = 15
+- X=1, Y=7 -> index = 8
+    1. index = X * 8 = 1 * 8 = 8
+    2. Is X (1) even? Nee. -> index = index + ((8 - 1) - Y) = 8 + (7 - 7) = 8
+- X=2, Y=3 -> index = 19
+    1. index = X * 8 = 2 * 8 = 16
+    2. Is X (2) even? Ja. -> index = index + ((8 - 1) - Y) = 16 + 3 = 19
+
+```cpp
+size_t linearIndex = column * numRows;
+
+if ((column % 2) == 0)
+{
+    // Columns with an even index
+    linearIndex += row;
+}
+else
+{
+    // Columns with an uneven index
+    linearIndex += ((numRows - 1) - row);
+}
+```
 
 <a name="Game control"></a>
 ## Game control
