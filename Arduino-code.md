@@ -45,6 +45,12 @@ Voorbeelden van het gebruik van de Library zijn te vinden in **Bestand > Voorbee
 
 <a name="Overview"></a>
 ## Overview
+Hieronder zie je de globale structuur van het programma op de Arduino. Wanneer je wat grotere programma's gaat maken is het handig om het in **klassen** op te delen. Een klas is eigenlijk de blauwdruk van een object. Het zorgt er voor dat je code overzichtelijk en onderhoudbaar is.
+
+In het klassen diagram zie je ook dat elke klas een bepaalde kleur heeft. Dit is om duidelijk te maken welke klassen samen een bepaalde functie hebben.
+
+De klas **RocketLaunch** zit aan de top en houd zorgt er voor dat de data van de ene klas op de juiste manier aan de ander klas wordt gegeven.
+
 ![ClassDiagram_simpel](uploads/a8112e48f2ba218ead7eb1a2ae625319/ClassDiagram_simpel.png)
 
 <a name="Seriële communicatie"></a>
