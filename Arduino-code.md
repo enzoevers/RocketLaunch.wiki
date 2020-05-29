@@ -72,7 +72,13 @@ Tussen de **SerialCom** en **MicroBitCommunication** klassen zit een **interface
 
 <a name="User interface"></a>
 ## User interface
+De **UserInterface** klasse is verantwoordelijk voor het inlezen van de knoppen en switches die de spelers kunnen gebruiken.
+
 ![ClassDiagram_UserInterface](uploads/9ec85a234e875f206db3161df032ead6/ClassDiagram_UserInterface.png)
+
+Naast de constructor heeft de UserInterface klasse maar één functie die kan worden aangeroepen vanuit een ander deel van het programma. De **update()** functie. Deze functie kijkt of de start/reset knop korter of langer dan 1 seconden is ingedrukt. Als het korter dan een seconden is ingedrukt betekent dit dat het spel gestart moet worden. Als het langer dan een seconden is ingedrukt moet het spel worden afgesloten/gereset.
+
+Als het spel gestart moet worden dan leest de Arduino of the switch voor het aantal spelers op 1 of 2 spelers staat en op welke game mode de switch voor de verschillende game modes staat. Deze informatie wordt dan gestuurd naar het stukje van het programma dat alles aan elkaar knoopt (de RocketLaunch namespace).
 
 <a name="Scorebord aansturing"></a>
 ## Scorebord aansturing
