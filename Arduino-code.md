@@ -156,6 +156,13 @@ Elke sprite is de grootte van 5 pixels/LEDjes hoog en 3 pixels breed. De zwarte 
 
 <img src="uploads/2ae7ff11707767ff195488f41069f19e/NumericSprites.png" alt="NumericSprites" height="500px">
 
+### SpriteViewer klas
+De SpriteViewer heeft the verantwoordelijkheid om een sprite om een bepaalde plek, met een bepaalde kleur, op het scorebord te plaatsen.
+
+De constructor van de SpriteViewer klas krijgt een kopie van de de sprite data en een pointer naar de data voor het scorebord. De reden dat de meegegeven sprite een kopie is en geen pointer is zodat er meerdere van dezelfde sprites op het scorebord kunnen staan, zonder dat de aanpassing van de kleur van de ene sprite invloed heeft op de andere sprite. Dit betekend dus ook dat voor elke losse sprite een SpriteViewer object gemaakt wordt.
+
+Het is echter niet nodig om de SpriteViewer instantie in leven te houden voor de gehele tijd dat de sprite op het scorebord moet staan. Zodra de data van de sprite naar het scoreboard is geschreven (dus naar de pointer van de matrix) met de **setSpriteOnScreen()** functie staat de data in de pointer en kan de SpriteViewerInstantie verwijderd worden.
+
 ### Animaties
 
 <a name="Game control"></a>
