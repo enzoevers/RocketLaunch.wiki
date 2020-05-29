@@ -114,16 +114,16 @@ Voor de configuratie van de LED matrix zoals die van RocketLaunch is de volgende
 2. Omdat bij even kolommen de LEDjes bovenaan beginnen en bij oneven kolommen onderaaan, kan er een if-statement worden gebruikt. Als een kolom even is dat wordt de gekozen rij gewoon opgeteld bij de index die berekend was in stap 1. Bij een oneven kolom wordt het omgekeerde gedaan. Als een LEDje op rij 3 aangestuurd moet worden in kolom 1 (oneven kolom) dan wordt het verschil tussen de gekozen rij en de hoogste rij index berekend. Voor dit verschil bij de berekende index van stap 1 op te tellen krijg de juiste index van de X en Y coördinaten.
 
 Voorbeelden (in ieder kolom zitten 8 rijen):
-- X=0, Y=0 -> index = 0
+- **X=0, Y=0 -> index = 0**
     1. index = X * 8 = 0 * 8 = 0
     2. Is X (0) even? Ja. -> index = index + Y = 0 + 0 = 0
-- X=1, Y=0 -> index = 15
+- **X=1, Y=0 -> index = 15**
     1. index = X * 8 = 1 * 8 = 8
     2. Is X (1) even? Nee. -> index = index + ((8 - 1) - Y) = 8 + (7 - 0) = 15
-- X=1, Y=7 -> index = 8
+- **X=1, Y=7 -> index = 8**
     1. index = X * 8 = 1 * 8 = 8
     2. Is X (1) even? Nee. -> index = index + ((8 - 1) - Y) = 8 + (7 - 7) = 8
-- X=2, Y=3 -> index = 19
+- **=2, Y=3 -> index = 19**
     1. index = X * 8 = 2 * 8 = 16
     2. Is X (2) even? Ja. -> index = index + ((8 - 1) - Y) = 16 + 3 = 19
 
