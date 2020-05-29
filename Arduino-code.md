@@ -152,7 +152,7 @@ Sprites zijn 2D afbeeldingen die (vroeger) vaak in games werken gebruikt. Door m
 
 In RocketLaunch worden ook sprites gebruikt. Dit is dan niet om iets te laten bewegen, maar om iets te laten zien wat stilstaat. De score. Hierondere zie je de sprites van de getallen. Deze sprites staan in het geheugen van de Arduino en kunnen op het scorebord worden getoond.
 
-Elke sprite is de grootte van 5 pixels/LEDjes hoog en 3 pixels breed. De zwarte blokjes zijn de pixels van de sprite die op het scoreboard moeten worden geschreven. De transparante blokjes nemen de kleur van de achtergrond van het scorebord aan.
+Elke sprite is de grootte van 5 pixels/LEDjes hoog en 3 pixels breed. De zwarte blokjes zijn de pixels van de sprite die op het scoreboard moeten worden geschreven. De transparante blokjes nemen de kleur van de achtergrond van het scorebord aan. Om de positie van de sprites op het scorebord te bepalen word de pixel linksboven als pixel 0 gezien (net zoals bij de indexering van de LEDs op het scorebord). Als pixel 0 van de sprite op bijboorbeeld een negatieve X of Y coördinaat wordt wordt dat wordt maar een deel van de sprite op het scorebord getoond.
 
 <img src="uploads/2ae7ff11707767ff195488f41069f19e/NumericSprites.png" alt="NumericSprites" height="500px">
 
