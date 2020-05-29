@@ -9,7 +9,7 @@
     - [Seriële communicatie](#Seriële communicatie)
     - [User interface](#User interface)
     - [Scorebord aansturing](#Scorebord aansturing)
-    - [Speler management](#Speler management)
+    - [Game control](#Game control)
 
 <a name="Tools & libraries"></a>
 # Tools & libraries
@@ -49,14 +49,18 @@ Voorbeelden van het gebruik van de Library zijn te vinden in **Bestand > Voorbee
 
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
+![ClassDiagram_Communicatie](uploads/0f8d325cf370b9655e34343f71edc242/ClassDiagram_Communicatie.png)
 
 <a name="User interface"></a>
 ## User interface
+![ClassDiagram_UserInterface](uploads/9ec85a234e875f206db3161df032ead6/ClassDiagram_UserInterface.png)
 
 <a name="Scorebord aansturing"></a>
 ## Scorebord aansturing
+![ClassDiagram_Scoreboard](uploads/ec4c777cc94017019314d6fb29ce4e17/ClassDiagram_Scoreboard.png)
 
-<a name="Speler management"></a>
-## Speler management
+<a name="Game control"></a>
+## Game control
+![ClassDiagram_GameControl](uploads/27435b234c0695a5ebcf09f4d78170c6/ClassDiagram_GameControl.png)
 
 </details>
