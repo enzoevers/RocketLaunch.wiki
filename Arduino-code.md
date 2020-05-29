@@ -84,9 +84,12 @@ Als het spel gestart moet worden dan leest de Arduino of the switch voor het aan
 ## Scorebord aansturing
 ![ClassDiagram_Scoreboard](uploads/ec4c777cc94017019314d6fb29ce4e17/ClassDiagram_Scoreboard.png)
 
-Het aansturen van het scorebord is het grootste deel van de code op de Arduino. De LED matrix die je hieronder ziet wordt gebruikt voor het scorebord. Eigenlijk is deze matrix een opgevouwen LED strip zoals onder de afbeelding is te zien. De pijlen die je daar ziet geven aan hoe de LED strip loopt.
+Het aansturen van het scorebord is het grootste deel van de code op de Arduino. De LED matrix die je hieronder ziet wordt gebruikt voor het scorebord. 
 
 <img src="uploads/0e7937a8fc0cff4b9e515142179a9376/WS2812BFLEX-32X8_1-1000x1000.jpg" alt="WS2812BFLEX-32X8" height="500px">
+
+### Indexering
+Eigenlijk is deze matrix een opgevouwen LED strip zoals hieronder is te zien. De pijlen die je daar ziet geven aan hoe de LED strip loopt.
 
 ```
      c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c
@@ -141,6 +144,19 @@ else
     linearIndex += ((numRows - 1) - row);
 }
 ```
+
+### Sprites
+Sprites zijn 2D afbeeldingen die (vroeger) vaak in games werken gebruikt. Door meerdere sprites achter elkaar te laten zien die op elkaar lijken maar net een andere positionering van het object hebben kan je het laten lijken of het object echt beweegt. Hieronder zie je bijvoorbeeld meerdere sprites die redelijk op elkaar lijken. 
+
+![marioKartSprites](uploads/0b57780750adb36efa9ca329cde7fdff/marioKartSprites.gif)
+
+In RocketLaunch worden ook sprites gebruikt. Dit is dan niet om iets te laten bewegen, maar om iets te laten zien wat stilstaat. De score. Hierondere zie je de sprites van de getallen. Deze sprites staan in het geheugen van de Arduino en kunnen op het scorebord worden getoond.
+
+Elke sprite is de grootte van 5 pixels/LEDjes hoog en 3 pixels breed. De zwarte blokjes zijn de pixels van de sprite die op het scoreboard moeten worden geschreven. De transparante blokjes nemen de kleur van de achtergrond van het scorebord aan.
+
+<img src="uploads/2ae7ff11707767ff195488f41069f19e/NumericSprites.png" alt="NumericSprites" height="500px">
+
+### Animaties
 
 <a name="Game control"></a>
 ## Game control
