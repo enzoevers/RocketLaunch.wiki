@@ -86,22 +86,22 @@ Als het spel gestart moet worden dan leest de Arduino of the switch voor het aan
 
 Het aansturen van het scorebord is het grootste deel van de code op de Arduino. De LED matrix die je hieronder ziet wordt gebruikt voor het scorebord. Eigenlijk is deze matrix een opgevouwen LED strip zoals onder de afbeelding is te zien. De pijlen die je daar ziet geven aan hoe de LED strip loopt.
 
-![WS2812BFLEX-32X8_3-1000x1000](uploads/95f9c3b3f5cc98938bdc444eda48f1c6/WS2812BFLEX-32X8_3-1000x1000.jpg)
+<img src="uploads/0e7937a8fc0cff4b9e515142179a9376/WS2812BFLEX-32X8_1-1000x1000.jpg" alt="WS2812BFLEX-32X8" height="500px">
 
 ```
-//     c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c
-//     0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 2 3 3
-//     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
-//     - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-// r0 |0 → ↓                                                          |
-// r1 |↓ ↑ ↓                                                          |
-// r2 |↓ ↑ ↓                                                          |
-// r3 |↓ ↑ ↓                                                          |
-// r4 |↓ ↑ ↓                                                          |
-// r5 |↓ ↑ ↓                                                          |
-// r6 |↓ ↑ ↓                                                          |
-// r7 |7 ↑ →                                                          |
-//     - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+     c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c c
+     0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 2 2 2 2 2 2 2 2 2 2 3 3
+     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
+     - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ r0 |0 → ↓                                                          |
+ r1 |↓ ↑ ↓                                                          |
+ r2 |↓ ↑ ↓                                                          |
+ r3 |↓ ↑ ↓                                                          |
+ r4 |↓ ↑ ↓                                                          |
+ r5 |↓ ↑ ↓                                                          |
+ r6 |↓ ↑ ↓                                                          |
+ r7 |7 ↑ →                                                          |
+     - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 ```
 Wat dit betekent is dat er eerste een berekening gedaan moet worden om van een bepaalde X en Y coördinaat (2D) naar een 1D index te gaan.
 
