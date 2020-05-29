@@ -6,8 +6,9 @@
     - [Libraries](#Libraries)
 - [Code](#Code)
     - [Overview](#Overview)
-    - [Scorebord aansturing](#Scorebord aansturing)
     - [Seriële communicatie](#Seriële communicatie)
+    - [User interface](#User interface)
+    - [Scorebord aansturing](#Scorebord aansturing)
     - [Speler management](#Speler management)
 
 <a name="Tools & libraries"></a>
@@ -44,12 +45,16 @@ Voorbeelden van het gebruik van de Library zijn te vinden in **Bestand > Voorbee
 
 <a name="Overview"></a>
 ## Overview
-
-<a name="Scorebord aansturing"></a>
-## Scorebord aansturing
+![ClassDiagram_simpel](uploads/a8112e48f2ba218ead7eb1a2ae625319/ClassDiagram_simpel.png)
 
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
+
+<a name="User interface"></a>
+## User interface
+
+<a name="Scorebord aansturing"></a>
+## Scorebord aansturing
 
 <a name="Speler management"></a>
 ## Speler management
