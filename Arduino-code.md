@@ -47,15 +47,28 @@ Voorbeelden van het gebruik van de Library zijn te vinden in **Bestand > Voorbee
 ## Overview
 Hieronder zie je de globale structuur van het programma op de Arduino. Wanneer je wat grotere programma's gaat maken is het handig om het in **klassen** op te delen. Een klas is eigenlijk de blauwdruk van een object. Het zorgt er voor dat je code overzichtelijk en onderhoudbaar is.
 
-In het klassen diagram zie je ook dat elke klas een bepaalde kleur heeft. Dit is om duidelijk te maken welke klassen samen een bepaalde functie hebben.
+In het klassen diagram zie je ook dat elke klas een bepaalde kleur heeft. Dit is om duidelijk te maken welke klassen samen een bepaalde verantwoordelijk hebben.
 
 De klas **RocketLaunch** zit aan de top en houd zorgt er voor dat de data van de ene klas op de juiste manier aan de ander klas wordt gegeven.
 
 ![ClassDiagram_simpel](uploads/a8112e48f2ba218ead7eb1a2ae625319/ClassDiagram_simpel.png)
 
+### Callbacks
+
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
 ![ClassDiagram_Communicatie](uploads/0f8d325cf370b9655e34343f71edc242/ClassDiagram_Communicatie.png)
+
+### Low-level en High-level
+Voor de Seriële communnicatie wordt gebruik gemaakt van een *low-level* data handler en een *high-level* data handler. Deze levels hebben niks met moeilijkheid te maken, maar met hoe dicht ze op de hardware werken. Hoe dichter op de hardware, hoe lager level.
+
+In de low-level code (de **SerialCom** klasse) wordt de ontvangen data ingelezen. Er wordt gezocht naar het begin en einde van een bericht met de *start en stop karakters* (meer info hierover is te vinden op de [Systeem werking](systeem-werking#het-protocol-van-rocketlaunch) pagina). Wat er in dit bericht staat is voor de **SerialCom** klasse niet interessant.
+
+In de high-level code (de **MicroBitCommunication** klasse) is het echter wel interessant wat er in het bericht staat. De **MicroBitCommunication** klasse krijgt de data van een compleet bericht van de SerialComm klasse. De MicroBitCommunication klasse gaat het [protocol](systeem-werking#het-protocol-van-rocketlaunch) loslaten op de data om er achter te komen wat er gedaan moet worden.
+
+### De ITransport interface
+
+Tussen de **SerialCom** en **MicroBitCommunication** klassen zit een **interface** (**ITransport**). Deze interface zorgt er voor dat het voor de **MicroBitCommunication** klas niks uitmaakt waar het de data van krijgt (UART, WiFi, Bluetooth, etc.). MicroBitCommunication gebruikt dus deze interface. De **SerialCom** klas implementeerd de ITransport interface. Dit houdt in dat SeriaComm de functies van ITransport implementeerd op een manier die er voor zorgt dat de UART hardware van de Arduino gebruikt wordt. Stel we zouden willen dat de Arduino en Micro:Bit via Bluetooth of WiFi zouden gaan communiceren, dan moet er een nieuwe klasse gemaakt worden dit de ITransport interface implementeert op een manier die de Bluetooth of WiFi hardware gebruikt.
 
 <a name="User interface"></a>
 ## User interface
