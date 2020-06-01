@@ -197,6 +197,72 @@ Elke sprite is de grootte van 5 pixels/LEDjes hoog en 3 pixels breed. De zwarte 
 
 <img src="uploads/9c6bab864570c84c53b5a08a89524b8a/NumericSpritesMetAchtergrond.png" alt="NumericSpritesMetAchtergrond" height="500px">
 
+Om de data van een sprite te definiëren wordt de volgende code gebruikt. Wat je ziet is dat er een struct is gemaakt die de data van een sprite bijhoudt. Deze struct wordt voor alle karakters/cijfers gevuld met data. De data is de grootte van de sprite (in pixels/LEDs), de kleur en de sprite mask. De sprite mask is hetgeen wat bepaald welke pixels transparant zijn of niet (0: transparant; 1: niet transparant).
+
+De sprite mask is een 1D array, echter wordt er een 2D sprite in gedefinieerd. Dit kan omdat elk item van de array een bepaald aantal bits heeft (8 bits in het geval van een uint8_t type). Door niet de het item in het geheel een waarde te geven maar te definiëren welke bits van het item 0 en 1 moeten zijn kan je dus 8x zo veel data opslaan (mits je alleen een 0 en 1 gebruikt).
+
+```cpp
+struct Sprite
+{
+  MatrixUtil::XY spriteSize;
+  CHSV colorHSV;
+
+  // Bitmask per row
+  // A sprite may only have a maximum of 8 columns to reduce memory usage
+  uint8_t* spriteMask; 
+};
+
+//-----
+// character_1_Sprite
+const uint8_t character_1_SpriteWidth = 3;
+const uint8_t character_1_SpriteHeight = 5;
+
+const uint8_t character_1_SpriteMask[character_1_SpriteHeight] =
+{
+
+  0b010,
+  0b110,
+  0b010,
+  0b010,
+  0b111
+};
+
+const Sprite character_1_Sprite
+{
+  {character_1_SpriteWidth, character_1_SpriteHeight},
+  CHSV(HSV_RAINDBOW_RED, 255, 255),
+  character_1_SpriteMask
+};
+//-----
+
+//-----
+// character_2_Sprite
+const int8_t character_2_SpriteWidth = 3;
+const int8_t character_2_SpriteHeight = 5;
+
+const uint8_t character_2_SpriteMask[character_2_SpriteHeight] =
+{
+
+  0b010,
+  0b101,
+  0b001,
+  0b010,
+  0b111
+};
+
+const Sprite character_2_Sprite
+{
+  {character_2_SpriteWidth, character_2_SpriteHeight},
+  CHSV(HSV_RAINDBOW_RED, 255, 255),
+  character_2_SpriteMask
+};
+//-----
+
+//
+// Hetzelfde voor de andere cijfers
+// 
+```
+
 Om de positie van de sprites op het scorebord te bepalen word de pixel linksboven als pixel 0 gezien (net zoals bij de indexering van de LEDs op het scorebord). Als pixel 0 van de sprite op bijboorbeeld een negatieve X of Y coördinaat wordt wordt dat wordt maar een deel van de sprite op het scorebord getoond.
 
 ### SpriteViewer klas
