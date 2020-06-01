@@ -80,6 +80,47 @@ Naast de constructor heeft de UserInterface klasse maar één functie die kan wo
 
 Als het spel gestart moet worden dan leest de Arduino of the switch voor het aantal spelers op 1 of 2 spelers staat en op welke game mode de switch voor de verschillende game modes staat. Deze informatie wordt dan gestuurd naar het stukje van het programma dat alles aan elkaar knoopt (de RocketLaunch namespace).
 
+Hieronder zie je eerst een afbeelding waarin het signaal van de knop wordt weergegeven voor verschillende situaties. Daaronder zie je de code die bepaald wat er met dit signaal moet gebeuren. In de afbeelding en de code zie je bijvoorbeeld dat m_startCallback wordt aangeroepen waneer het signaal eerst laag is geweest en daarna, binnen 1 seconden, weer hoog. Wanneer de knop echter ingedrukt blijft zal eenmalig een m_resetCallback worden aangeroepen.
+
+![UserInterfaceStartResetKnop](uploads/c1043a7bd8b1c73ba5d26bf5a8278133/UserInterfaceStartResetKnop.png)
+
+```cpp
+void UserInterface::update()
+{
+  const bool buttonState = digitalRead(m_startResetPin);
+  const long currentMillis = millis();
+
+  // Button is pressed down but not yet released
+  if ((m_lastButtonState == HIGH) && (buttonState == LOW))
+  {
+    m_btnChangeTimestampMs = currentMillis;
+    m_sentReset = false;
+  }
+  // Button is still pressed.
+  // Check if it is pressed for longer than the reset time threshold
+  // This approach makes sure that you don't have to release the button in order to reset the system
+  else if ((m_lastButtonState == LOW) && (buttonState == LOW) && (m_sentReset == false))
+  {
+    if ((currentMillis - m_btnChangeTimestampMs) > m_startResetBtnPressThresholdMs)
+    {
+      m_resetCallback();
+      m_sentReset = true;
+    }
+  }
+  // Button was released
+  // Check if the button was released withing the start time threshold
+  else if ((m_lastButtonState == LOW) && (buttonState == HIGH))
+  {
+    if ((currentMillis - m_btnChangeTimestampMs) <= m_startResetBtnPressThresholdMs)
+    {
+      m_startCallback(getPlayerCountSelection(), getGameModeSelection());
+    }
+  }
+
+  m_lastButtonState = buttonState;
+}
+```
+
 <a name="Scorebord aansturing"></a>
 ## Scorebord aansturing
 ![ClassDiagram_Scoreboard](uploads/ec4c777cc94017019314d6fb29ce4e17/ClassDiagram_Scoreboard.png)
