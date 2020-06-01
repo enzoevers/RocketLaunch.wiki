@@ -275,6 +275,8 @@ Het is echter niet nodig om de SpriteViewer instantie in leven te houden voor de
 ### Animaties
 Er zijn een aantal verschillende animaties in RocketLaunch. Zo zijn er bijvoorbeeld animaties voor het starten en stoppen van het spel en voor wanneer het systeem idle is. Niet elke animatie duurt even lang en heeft ook niet evenveel frames. Voor de animaties wordt gebruik gemaakt van een **'frame counter'**. Dit wil zeggen dat in het programma weet hoeveel frames een animatie heeft. Ook weet het programma hoe lang een animatie moet duren. Door de duratie te delen door het aantal frames weet het programma hoelang een frame moet worden getoond.
 
+Telkens wanneer de state van het systeem veranderd (bijvoorbeeld van idle naar start) wordt de lengte van een frame opnieuw berekent. Telkens als de **update()** functie van de Scoreboard klasse wordt aangeroepen wordt er gekeken of het al tijd is om een nieuwe frame te laten zien. Als het inderdaad tijd is dan wordt de frame counter met eentje opgehoogd en wordt de nieuwe frame naar het scherm geschreven. Wanneer een animatie klaar is (alle frames van de animatie zijn getoond) wordt de counter weer terug gezet naar 0 om opnieuwe de animatie te laten zien. Wanneer een frame klaar is wordt ook een signaal gegeven aan de rest van het programma om te laten weten van een animatie ronde klaar is. Meer hierover in het stukje over [Game control](#Game control).
+
 
 <a name="Game control"></a>
 ## Game control
