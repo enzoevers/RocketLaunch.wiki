@@ -82,7 +82,7 @@ Als het spel gestart moet worden dan leest de Arduino of the switch voor het aan
 
 Hieronder zie je eerst een afbeelding waarin het signaal van de knop wordt weergegeven voor verschillende situaties. Daaronder zie je de code die bepaald wat er met dit signaal moet gebeuren. In de afbeelding en de code zie je bijvoorbeeld dat m_startCallback wordt aangeroepen waneer het signaal eerst laag is geweest en daarna, binnen 1 seconden, weer hoog. Wanneer de knop echter ingedrukt blijft zal eenmalig een m_resetCallback worden aangeroepen.
 
-![UserInterfaceStartResetKnop](uploads/c1043a7bd8b1c73ba5d26bf5a8278133/UserInterfaceStartResetKnop.png)
+![UserInterfaceStartResetKnop](uploads/bbe9aa85c286570f7819df29114cbf0f/UserInterfaceStartResetKnop.png)
 
 ```cpp
 void UserInterface::update()
@@ -193,9 +193,11 @@ Sprites zijn 2D afbeeldingen die (vroeger) vaak in games werken gebruikt. Door m
 
 In RocketLaunch worden ook sprites gebruikt. Dit is dan niet om iets te laten bewegen, maar om iets te laten zien wat stilstaat. De score. Hierondere zie je de sprites van de getallen. Deze sprites staan in het geheugen van de Arduino en kunnen op het scorebord worden getoond.
 
-Elke sprite is de grootte van 5 pixels/LEDjes hoog en 3 pixels breed. De zwarte blokjes zijn de pixels van de sprite die op het scoreboard moeten worden geschreven. De transparante blokjes nemen de kleur van de achtergrond van het scorebord aan. Om de positie van de sprites op het scorebord te bepalen word de pixel linksboven als pixel 0 gezien (net zoals bij de indexering van de LEDs op het scorebord). Als pixel 0 van de sprite op bijboorbeeld een negatieve X of Y coördinaat wordt wordt dat wordt maar een deel van de sprite op het scorebord getoond.
+Elke sprite is de grootte van 5 pixels/LEDjes hoog en 3 pixels breed. De zwarte blokjes zijn de pixels van de sprite die op het scoreboard moeten worden geschreven. De transparante blokjes nemen de kleur van de achtergrond van het scorebord aan.
 
-<img src="uploads/2ae7ff11707767ff195488f41069f19e/NumericSprites.png" alt="NumericSprites" height="500px">
+<img src="uploads/9c6bab864570c84c53b5a08a89524b8a/NumericSpritesMetAchtergrond.png" alt="NumericSpritesMetAchtergrond" height="500px">
+
+Om de positie van de sprites op het scorebord te bepalen word de pixel linksboven als pixel 0 gezien (net zoals bij de indexering van de LEDs op het scorebord). Als pixel 0 van de sprite op bijboorbeeld een negatieve X of Y coördinaat wordt wordt dat wordt maar een deel van de sprite op het scorebord getoond.
 
 ### SpriteViewer klas
 De SpriteViewer heeft the verantwoordelijkheid om een sprite om een bepaalde plek, met een bepaalde kleur, op het scorebord te plaatsen.
@@ -205,6 +207,8 @@ De constructor van de SpriteViewer klas krijgt een kopie van de de sprite data e
 Het is echter niet nodig om de SpriteViewer instantie in leven te houden voor de gehele tijd dat de sprite op het scorebord moet staan. Zodra de data van de sprite naar het scoreboard is geschreven (dus naar de pointer van de matrix) met de **setSpriteOnScreen()** functie staat de data in de pointer en kan de SpriteViewerInstantie verwijderd worden.
 
 ### Animaties
+Er zijn een aantal verschillende animaties in RocketLaunch. Zo zijn er bijvoorbeeld animaties voor het starten en stoppen van het spel en voor wanneer het systeem idle is. Niet elke animatie duurt even lang en heeft ook niet evenveel frames. Voor de animaties wordt gebruik gemaakt van een **'frame counter'**. Dit wil zeggen dat in het programma weet hoeveel frames een animatie heeft. Ook weet het programma hoe lang een animatie moet duren. Door de duratie te delen door het aantal frames weet het programma hoelang een frame moet worden getoond.
+
 
 <a name="Game control"></a>
 ## Game control
