@@ -277,7 +277,7 @@ Er zijn een aantal verschillende animaties in RocketLaunch. Zo zijn er bijvoorbe
 
 Telkens wanneer de state van het systeem veranderd (bijvoorbeeld van idle naar start) wordt de lengte van een frame opnieuw berekent. Telkens als de **update()** functie van de Scoreboard klasse wordt aangeroepen wordt er gekeken of het al tijd is om een nieuwe frame te laten zien. Als het inderdaad tijd is dan wordt de frame counter met eentje opgehoogd en wordt de nieuwe frame naar het scherm geschreven. Wanneer een animatie klaar is (alle frames van de animatie zijn getoond) wordt de counter weer terug gezet naar 0 om opnieuwe de animatie te laten zien. Wanneer een frame klaar is wordt ook een signaal gegeven aan de rest van het programma om te laten weten van een animatie ronde klaar is. Meer hierover in het stukje over [Game control](#Game control).
 
-Hieronder zie je de frames van de start animatie
+Hieronder zie je de frames van de start animatie.
 
 ![AnimatieFrames](uploads/63e014a88ecabb39338a809ae720f6f3/AnimatieFrames.png)
 
