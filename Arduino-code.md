@@ -53,11 +53,10 @@ De klas **RocketLaunch** zit aan de top en houd zorgt er voor dat de data van de
 
 ![ClassDiagram_simpel](uploads/a8112e48f2ba218ead7eb1a2ae625319/ClassDiagram_simpel.png)
 
-### Callbacks
-
 <a name="Seriële communicatie"></a>
 ## Seriële communicatie
 ![ClassDiagram_Communicatie](uploads/0f8d325cf370b9655e34343f71edc242/ClassDiagram_Communicatie.png)
+##
 
 ### Low-level en High-level code
 Voor de Seriële communnicatie wordt gebruik gemaakt van een *low-level* data handler en een *high-level* data handler. Deze levels hebben niks met moeilijkheid te maken, maar met hoe dicht ze op de hardware werken. Hoe dichter op de hardware, hoe lager level.
@@ -72,9 +71,10 @@ Tussen de **SerialCom** en **MicroBitCommunication** klassen zit een **interface
 
 <a name="User interface"></a>
 ## User interface
-De **UserInterface** klasse is verantwoordelijk voor het inlezen van de knoppen en switches die de spelers kunnen gebruiken.
-
 ![ClassDiagram_UserInterface](uploads/9ec85a234e875f206db3161df032ead6/ClassDiagram_UserInterface.png)
+##
+
+De **UserInterface** klasse is verantwoordelijk voor het inlezen van de knoppen en switches die de spelers kunnen gebruiken.
 
 Naast de constructor heeft de UserInterface klasse maar één functie die kan worden aangeroepen vanuit een ander deel van het programma. De **update()** functie. Deze functie kijkt of de start/reset knop korter of langer dan 1 seconden is ingedrukt. Als het korter dan een seconden is ingedrukt betekent dit dat het spel gestart moet worden. Als het langer dan een seconden is ingedrukt moet het spel worden afgesloten/gereset.
 
@@ -284,5 +284,10 @@ Hieronder zie je de frames van de start animatie.
 <a name="Game control"></a>
 ## Game control
 ![ClassDiagram_GameControl](uploads/27435b234c0695a5ebcf09f4d78170c6/ClassDiagram_GameControl.png)
+##
+
+Het grootste gedeelte van het programma is opgezet zodat alles wordt gemanaged door een centrale loop. Dit zorgt er voor dat alle actie/reactie momemnten makkelijk gemanaged kunnen worden.
+
+![ClassDiagram_MainFlow](uploads/f2fdb74e021ecd1a0fe9f16ac6856d4e/ClassDiagram_MainFlow.png)
 
 </details>
