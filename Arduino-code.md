@@ -124,6 +124,7 @@ void UserInterface::update()
 <a name="Scorebord aansturing"></a>
 ## Scorebord aansturing
 ![ClassDiagram_Scoreboard](uploads/ec4c777cc94017019314d6fb29ce4e17/ClassDiagram_Scoreboard.png)
+##
 
 Het aansturen van het scorebord is het grootste deel van de code op de Arduino. De LED matrix die je hieronder ziet wordt gebruikt voor het scorebord. 
 
@@ -286,8 +287,10 @@ Hieronder zie je de frames van de start animatie.
 ![ClassDiagram_GameControl](uploads/27435b234c0695a5ebcf09f4d78170c6/ClassDiagram_GameControl.png)
 ##
 
-Het grootste gedeelte van het programma is opgezet zodat alles wordt gemanaged door een centrale loop. Dit zorgt er voor dat alle actie/reactie momemnten makkelijk gemanaged kunnen worden.
+Het grootste gedeelte van het programma is opgezet zodat alles wordt gemanaged door een centrale loop. Dit zorgt er voor dat alle actie/reactie gebeurtenissen makkelijk gemanaged kunnen worden.
 
 ![ClassDiagram_MainFlow](uploads/f2fdb74e021ecd1a0fe9f16ac6856d4e/ClassDiagram_MainFlow.png)
+
+Wanneer de UserInterface klasse leest dat de het spel gestard moet worden, dan wordt het spel niet meteen gestart. Dit signaal gaat eerst naar de RocketLaunch manager die het vervolgens weer doorgeeft aan de GameStateManager. De GameStateManager past dan de state aan. Omdat de state is veranderd krijgt de RocketLaunch manager het signaal dat het spel gestart moet worden. RocketLaunch laat nu aan de Scoreboard en MicroBitCommunication klassen weten dat het spel gestart is.
 
 </details>
