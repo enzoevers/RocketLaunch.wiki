@@ -82,7 +82,7 @@ Als het spel gestart moet worden dan leest de Arduino of the switch voor het aan
 
 Hieronder zie je eerst een afbeelding waarin het signaal van de knop wordt weergegeven voor verschillende situaties. Daaronder zie je de code die bepaald wat er met dit signaal moet gebeuren. In de afbeelding en de code zie je bijvoorbeeld dat m_startCallback wordt aangeroepen waneer het signaal eerst laag is geweest en daarna, binnen 1 seconden, weer hoog. Wanneer de knop echter ingedrukt blijft zal eenmalig een m_resetCallback worden aangeroepen.
 
-![UserInterfaceStartResetKnop](uploads/bbe9aa85c286570f7819df29114cbf0f/UserInterfaceStartResetKnop.png)
+![UserInterfaceStartResetKnop](uploads/dcafbed1cd3ffa8a71eb2451649c5af5/UserInterfaceStartResetKnop.png)
 
 ```cpp
 void UserInterface::update()
