@@ -14,11 +14,11 @@ Voor het maken van de doelen is een tool gemaakt (in FreeCAD) die je kan 3D prin
 <img src="uploads/155a169a260810faf68d355c51fcf836/RocketLaunchDoelTemplate_Gebruik.jpg" alt="RocketLaunchDoelTemplate_Gebruik" height="500px">
 
 ## LED plaatsing
-Op de rand komen een aantal LEDs. Deze LEDs geven aan welke doelen voor welk team is (als er met twee personen wordt gespeeld). Deze LEDs kunnen natuurlijk ook dienen voor verschillende spellen. Bijvoorbeeld een spel waarbij telkens de LEDs van een random doel aan gaat en dat daar dan op geschoten moet worden.
+Op de rand komen een aantal LEDs. Deze LEDs geven aan welke doelen voor welk team zijn (als er met twee personen wordt gespeeld). Deze LEDs kunnen natuurlijk ook dienen voor verschillende spellen. Bijvoorbeeld een spel waarbij telkens de LEDs van een random doel aan gaan en dat daar dan op geschoten moet worden.
 
-Om voor elke ring dezelfde LED-dichtheid te behouden is het handig om altijd een afstand van 𝜋cm tussen de LEDs op de ring te hebben. Het aantal LEDs is dan als volgt te berekenen:
+Om voor elke ring dezelfde *LED-dichtheid* te behouden is het handig om altijd een afstand van \pi cm tussen de LEDs op de ring te hebben. Dit is omdat voor het berekenen van de omtrek van een cirkel altijd \pi nodig is. Het aantal LEDs is dan als volgt te berekenen:
 
-$`Omtrek Cirkel = 2 \pi r`$
+$`OmtrekCirkel = 2 \pi r`$
 
 Te verdelen over stukken met lengte \pi geeft:
 
