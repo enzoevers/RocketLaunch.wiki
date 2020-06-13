@@ -20,15 +20,17 @@ Om voor elke ring dezelfde **LED-dichtheid** te behouden is het handig om altijd
 
 $`OmtrekCirkel = 2 \pi r`$
 
-Te verdelen over stukken met lengte \pi geeft:
+Te verdelen over stukken met lengte $`\pi`$ geeft:
 
-$`LEDs = 2 \pi r / \pi = 2r \implies diameter`$ 
+$`AantalLEDs = 2 \pi r / \pi = 2r \iff diameter`$
 
-Omdat LEDs midden op de buitenrand zitten is de diameter het gemiddelde: 
+De hoeveelheid LEDs op een ring is dus gelijk aan de diameter van die ring
 
-$`LEDs_{GroteCirkel} = (40+32)/2 = 36 \iff HoekTussenLEDs_{GroteCirkel} = 360°/36 = 10°`$
+Omdat LEDs midden op de buitenrand zitten is de diameter het gemiddelde van de buitenmaat en de binnenmaat: 
 
-$`LEDs_{KleineCirkel} = (30+22)/2 = 26 \iff HoekTussenLEDs_{kleineCirkel} = 360°/26 \approx 13.85°`$ 
+$`AantalLEDs_{GroteCirkel} = (40cm+32cm)/2 = 36 \iff HoekTussenLEDs_{GroteCirkel} = 360°/36 = 10°`$
+
+$`AantalLEDs_{KleineCirkel} = (30cm+22cm)/2 = 26 \iff HoekTussenLEDs_{kleineCirkel} = 360°/26 \approx 13.85°`$ 
 
 # Frame
 
