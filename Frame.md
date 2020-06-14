@@ -38,3 +38,5 @@ $`AantalLEDs_{KleineCirkel} = (30cm+22cm)/2 = 26 \iff HoekTussenLEDs_{kleineCirk
 # Frame
 
 # Elektronica bord
+
+<img src="uploads/5342f3159e5a5e2993182a9540dd92fc/RocketLaunchHardwarePlaat_90Degree.PNG" alt="RocketLaunchHardwarePlaat_90Degree" height="600px">
