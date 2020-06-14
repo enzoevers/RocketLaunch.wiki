@@ -11,7 +11,8 @@ RocketLaunch heeft vier doelen. Twee daarvan zijn kleiner dan de anderen. Hieron
 
 Voor het maken van de doelen is een tool gemaakt (in FreeCAD) die je kan 3D printen. De stl kan je hier downloaden. [RocketLaunchDoelTemplate.zip](uploads/cea2c24df408c3337a82701de68f7810/RocketLaunchDoelTemplate.zip)
 
-<img src="uploads/155a169a260810faf68d355c51fcf836/RocketLaunchDoelTemplate_Gebruik.jpg" alt="RocketLaunchDoelTemplate_Gebruik" height="500px">
+<img src="uploads/c95889b9cc89eb7e22746710ae8cd82a/RocketLaunchDoelTemplatePrint.jpg" alt="RocketLaunchDoelTemplatePrint" width="35%">
+<img src="uploads/155a169a260810faf68d355c51fcf836/RocketLaunchDoelTemplate_Gebruik.jpg" alt="RocketLaunchDoelTemplate_Gebruik" width="60%">
 
 ## LED plaatsing
 Op de rand komen een aantal LEDs. Deze LEDs geven aan welke doelen voor welk team zijn (als er met twee personen wordt gespeeld). Deze LEDs kunnen natuurlijk ook dienen voor verschillende spellen. Bijvoorbeeld een spel waarbij telkens de LEDs van een random doel aan gaan en dat daar dan op geschoten moet worden.
