@@ -9,7 +9,7 @@ RocketLaunch heeft vier doelen. Twee daarvan zijn kleiner dan de anderen. Hieron
 
 <img src="uploads/7d1cbf759873e9812ec02e29ddaac2b3/Doel_afmetingen.png" alt="Doel_afmetingen" height="500px">
 
-Voor het maken van de doelen is een tool gemaakt (in FreeCAD) die je kan 3D printen. De stl kan je hier downloaden. [RocketLaunchDoelTemplate.zip](uploads/cea2c24df408c3337a82701de68f7810/RocketLaunchDoelTemplate.zip)
+Voor het maken van de doelen is een tool gemaakt (in FreeCAD) die je kan 3D printen. De stl kan je hier downloaden: [RocketLaunchDoelTemplate.zip](uploads/cea2c24df408c3337a82701de68f7810/RocketLaunchDoelTemplate.zip). De drie gaatjes met de verticale lijnen zijn voor de plaatsing van de LEDs.
 
 <img src="uploads/c95889b9cc89eb7e22746710ae8cd82a/RocketLaunchDoelTemplatePrint.jpg" alt="RocketLaunchDoelTemplatePrint" width="35%">
 <img src="uploads/155a169a260810faf68d355c51fcf836/RocketLaunchDoelTemplate_Gebruik.jpg" alt="RocketLaunchDoelTemplate_Gebruik" width="60%">
