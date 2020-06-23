@@ -82,7 +82,7 @@ Zoals al duidelijk te zien was zijn de Arduino Uno en Micro:Bit gebruikt. Daarna
 - Condensatoren
 <img src="uploads/df26de338ee3b081806bdf44d5f9b45a/1uf_ceramic_cap.jpg" alt="1uf_ceramic_capacitor" height="150px">
 
-- Logic converters
+- Logic level converters
 <img src="uploads/b79ec06e89d98394bb7ae1e3a28cc0af/LogicConverter4Ch.jpg" alt="LogicConverter4Ch" height="150px">
 
 - IDC (**I**nsulation-**D**isplacement **C**ontact) connectors
@@ -103,3 +103,10 @@ Zoals al duidelijk te zien was zijn de Arduino Uno en Micro:Bit gebruikt. Daarna
 
 #### Weerstand en condensator
 Deze componenten worden gebruikt voor de 'debounce' van het raken van het doel. Om hier meer over te weten kan je het beste het deel over debounce op de [Micro:Bit pagina](/Micro:Bit-code#hardware-oplossing) van deze wiki lezen.
+
+#### Logic level converters
+Een logic level converter heeft de taak om het voltage van een signaal te verhogen of verlagen. In dit systeem is dit nodig omdat de Micro:Bit op 3.3V werkt en de Arduino op 5V. Voor de communicatie lopen er signalen tussen deze twee. Als de draden direct op de bordjes aangesloten zouden worden kan de Arduino en/of de Micro:Bit kapot gaan.
+
+Hieronder zie je dat de Micro:Bit aangeeft dat het signalen op 3.3V wilt ontvangen en uitsturen en dat de Arduino aangeeft dat het op 5V signalen wilt ontvangen en uitsturen. Wanneer er dan een signaal op channel 3 door de Micro:Bit wordt gezet (LV3) dan komt ditzelfde signaal op op de andere kant van de channel (HV3), maar dan met 5V, weer uit om naar de Arduino te gaan. Anderson werkt dit hetzelfde.
+
+![LogicLevelConverter](uploads/9d640ec79ce217ee9c7ecf8cde3ef55a/LogicLevelConverter.png)
