@@ -105,6 +105,8 @@ Zoals al duidelijk te zien was zijn de Arduino Uno en Micro:Bit gebruikt. Daarna
 - Tuimelschakelaar
 <img src="uploads/29bdd862c4f8ac3bb65700547120f8bd/Tuimelschakelaar.jpg" alt="Tuimelschakelaar" height="150px">
 
+- Power supply (5V, 26A)
+<img src="uploads/a26c9572721c6fd624485ceaaa043eb5/meanwell_RS-150-5-1000x1000.jpg" alt="meanwell_RS-150-5" height="150px">
 
 ### Uitleg van een aantal componenten
 
