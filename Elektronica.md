@@ -121,9 +121,9 @@ Hieronder zie je dat de Micro:Bit aangeeft dat het signalen op 3.3V wilt ontvang
 ![LogicLevelConverter](uploads/9d640ec79ce217ee9c7ecf8cde3ef55a/LogicLevelConverter.png)
 
 #### Power supply
-RocketLaunch moet natuurlijk ergens stroom van krijgen om te werken. Een paar AA batterijen zal echter niet werken. Dit komt omdat de LEDs veel stroom vragen. De WS2812B LEDs zijn RGB LEDs. Een WS2812B LED bestaat dus eigenlijk uit 3 LEDs. Een rode, groene en blauwe. Een gemiddelde LED is helder genoeg bij 20mA. Wanneer een circuit wordt gemaakt met een LED er in zal er dus ook altijd voor gezorgd worden dat er ~20mA over te LED gaat (door het gebruik van een weerstand). Één WS2812B LED zal dus maximaal ~60mA gebruiken wanneer alle drie de LEDs helemaal aan zijn (en witte kleur krijgt).
+RocketLaunch moet natuurlijk ergens stroom van krijgen om te werken. Een paar AA batterijen zal echter niet werken. Dit komt omdat de LEDs veel stroom vragen. De WS2812B LEDs zijn RGB LEDs. Een WS2812B LED bestaat dus eigenlijk uit 3 LEDs (zie de afbeelding hieronder). Een rode, groene en blauwe. Een gemiddelde LED is helder genoeg bij 20mA. Wanneer een circuit wordt gemaakt met een LED er in zal er dus ook altijd voor gezorgd worden dat er ~20mA over te LED gaat (door het gebruik van een weerstand). Één WS2812B LED zal dus maximaal ~60mA gebruiken wanneer alle drie de LEDs helemaal aan zijn (en witte kleur krijgt).
 
-![NeoPixel-Images](uploads/47f6008313e0d270ef8010d8b7a1b59c/NeoPixel-Images.png)
+<img src="uploads/47f6008313e0d270ef8010d8b7a1b59c/NeoPixel-Images.png" alt="NeoPixel-Images" height="300px">
 
 Op de pagina over het frame in deze wiki is berekend dat de twee kleine doelen ieder 26 LEDs zullen hebben en de twee grote doelen ieder 36 LEDs. Het scoreboard heeft zelf ook nog 256 LEDs (32 x 8). In totaal zijn er dus 380 LEDs die ieder maximaal 60mA kunnen gebruiken. **Voor de LEDs moet er dus minimaal 22,8 Ampère zijn.**
 
