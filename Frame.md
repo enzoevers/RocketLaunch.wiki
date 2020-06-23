@@ -34,8 +34,10 @@ $`AantalLEDs_{GroteCirkel} = (40cm+32cm)/2 = 36 \iff HoekTussenLEDs_{GroteCirkel
 $`AantalLEDs_{KleineCirkel} = (30cm+22cm)/2 = 26 \iff HoekTussenLEDs_{kleineCirkel} = 360°/26 \approx 13.85°`$ 
 
 ## Trigger mechanisme
+**TODO**
 
 # Frame
+**TODO**
 
 # Elektronica bord
 
