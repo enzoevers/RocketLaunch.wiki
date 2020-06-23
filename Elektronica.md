@@ -63,8 +63,16 @@ Om dit op te lossen moet er als eerst duidelijk worden vastgelegd welke signalen
 
 Een elektronica schema wordt gebruikt om overzicht te krijgen over waar wat moet worden aangesloten. Dit is handig voor het in elkaar zetten. Maar het is ook handig om te achterhalen waar gekeken moet worden wanneer iets niet helemaal goed werkt.
 
-In een schema is het ook belangrijk om te weten dat niet alles met elkaar verbonden hoeft te zijn. Zolang twee of meer 'draden' hetzelfde label hebben denkt het programma dat deze draden met elkaar verbonden zijn.
+In een schema is het ook belangrijk om te weten dat niet alles met elkaar verbonden hoeft te zijn. Zolang twee of meer 'draden' hetzelfde label hebben denkt het programma dat deze draden met elkaar verbonden zijn. Dit maakt het mogelijk om meer overzicht te krijgen in je schema.
+
+Hieronder zie je het schema voor RocketLaunch.
 
 ![RocketLaunchCircuit.svg](uploads/9803a06f1024037c2e77fde73324dcf2/RocketLaunchCircuit.svg)
+
+Wanneer dit op een perfboard wordt geplaatst ziet dit er zo uit. Een stuk beter dan de breadboard variant.
+
+![RocketLaunchPerfboardWithoutButtons](uploads/64fe08c19662095602d5410278359561/RocketLaunchPerfboardWithoutButtons.jpg)
+![PerfboardWiringVerticalWithMicroBit](uploads/215886440ba60c8a8f87480645eb581c/PerfboardWiringVerticalWithMicroBit.jpg)
+![RocketLaunchArduinoShieldSoldering](uploads/e145e1f0db7b4365b4e35f5b36cc91b8/RocketLaunchArduinoShieldSoldering.jpg)
 
 </details>
