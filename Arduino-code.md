@@ -13,8 +13,6 @@
 
 <a name="Tools & libraries"></a>
 # Tools & libraries
-<details> 
-<summary>Klik om uit te vouwen</summary>
 
 <a name="Tools"></a>
 ## Tools
@@ -36,12 +34,8 @@ Om de FastLed library te gebruiken voeg je boven aan je code de volgende regel t
 
 Voorbeelden van het gebruik van de Library zijn te vinden in **Bestand > Voorbeelden > FastLED**. Het kan zijn dat je de Arduino IDE opnieuw moet openen na het installeren van de library om de voorbeelden te kunnen zien.
 
-</details>
-
 <a name="Code"></a>
 # Code
-<details> 
-<summary>Klik om uit te vouwen</summary>
 
 <a name="Overview"></a>
 ## Overview
@@ -294,5 +288,3 @@ Het grootste gedeelte van het programma is opgezet zodat alles wordt gemanaged d
 ![ClassDiagram_MainFlow](uploads/f2fdb74e021ecd1a0fe9f16ac6856d4e/ClassDiagram_MainFlow.png)
 
 Wanneer de UserInterface klasse leest dat de het spel gestard moet worden, dan wordt het spel niet meteen gestart. Dit signaal gaat eerst naar de RocketLaunch manager die het vervolgens weer doorgeeft aan de GameStateManager. De GameStateManager past dan de state aan. Omdat de state is veranderd krijgt de RocketLaunch manager het signaal dat het spel gestart moet worden. RocketLaunch laat nu aan de Scoreboard en MicroBitCommunication klassen weten dat het spel gestart is.
-
-</details>
