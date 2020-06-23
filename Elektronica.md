@@ -107,5 +107,7 @@ Zoals al duidelijk te zien was zijn de Arduino Uno en Micro:Bit gebruikt. Daarna
 
 ### Uitleg van een aantal componenten
 
+#### Weerstand en condensator
+Deze componenten worden gebruikt voor de 'debounce' van het raken van het doel. Om hier meer over te weten kan je het beste het deel over debounce op de [Micro:Bit pagina](/Micro:Bit-code#hardware-oplossing) van deze wiki lezen.
 
 </details>
