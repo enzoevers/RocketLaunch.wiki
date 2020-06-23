@@ -15,8 +15,6 @@ Op deze pagina zal worden uitgelegd hoe de Micro:Bit is geprogrammeerd om in het
 
 <a name="Tools & libraries"></a>
 # Tools & libraries
-<details> 
-<summary>Klik om uit te vouwen</summary>
 
 <a name="Tools"></a>
 ## Tools
@@ -55,12 +53,9 @@ Als je de MadeCode app van de Microsoft store gebruikt is het heel simpel om de 
 2. Klik op de Download knop linksonder in de MakeCode editor
 
 ![InkedMakeCodeLeegProject_DownloadCode_LI_Crop](uploads/dcbef427090aa4f47a881194ed8057df/InkedMakeCodeLeegProject_DownloadCode_LI_Crop.jpg)
-</details>
 
 <a name="Code"></a>
 # Code
-<details>
-<summary>Klik om uit te vouwen</summary>
 
 De code van de Micro:Bit bestaat uit de volgende onderdelen:
 - [Speler en doel management](#Speler en doel management)
@@ -248,4 +243,3 @@ Zoals als uitgelegd in het stukje [Communicatie Arduino <--> Micro:Bit op de Sys
 Voordat de LED strip wordt aangestuurd wordt het signaal naar 0 gezet zodat de Arduino weet dat het geen data moet gaan verzenden. Als de LED strip is aangestuurd kan de communicatie weer geenabled worden door het signaal naar 1 te zetten.
 
 <img src="uploads/f06751d974e0e3191f1fc2ff29e99df2/MicroBitEnableDisableCommunicationFunctie.PNG" alt="MicroBitEnableDisableCommunicationFunctie" height="250px">
-</details>
