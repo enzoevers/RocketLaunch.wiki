@@ -105,4 +105,7 @@ Zoals al duidelijk te zien was zijn de Arduino Uno en Micro:Bit gebruikt. Daarna
 - Schroef terminal block
 <img src="uploads/650b5829295ea711aff102f7177fc860/2pin_terminal-1000x1000.jpg" alt="2pin_terminal-1000x1000" height="150px">
 
+### Uitleg van een aantal componenten
+
+
 </details>
