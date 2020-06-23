@@ -5,21 +5,15 @@
     - [Schema](#schema)
     - [Componenten](#componenten)
 
-# Tools
 <a name="Tools"></a>
-<details> 
-<summary>Klik om uit te vouwen</summary>
+# Tools
 
 Om het elektronica schema te maken voor RocketLaunch is [KiCad](https://kicad-pcb.org/) gebruikt.
 
 ![kicad_logo](uploads/97221ce714350f5c62e356b4f3c6a2e9/kicad_logo.png)
 
-</details>
-
-# Elektronica
 <a name="Elektronica"></a>
-<details> 
-<summary>Klik om uit te vouwen</summary>
+# Elektronica
 
 ## Connecties
 Als we nog eens kijken naar wat er allemaal moet wordenn aangesloten dan zul je zien dat er beste veel connecties zijn.
@@ -109,5 +103,3 @@ Zoals al duidelijk te zien was zijn de Arduino Uno en Micro:Bit gebruikt. Daarna
 
 #### Weerstand en condensator
 Deze componenten worden gebruikt voor de 'debounce' van het raken van het doel. Om hier meer over te weten kan je het beste het deel over debounce op de [Micro:Bit pagina](/Micro:Bit-code#hardware-oplossing) van deze wiki lezen.
-
-</details>
