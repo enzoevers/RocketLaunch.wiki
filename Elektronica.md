@@ -3,7 +3,7 @@
 - [Elektronica](Elektronica)
     - [Connecties](#connecties)
     - [Schema](#schema)
-    - [Ccomponenten](#componenten)
+    - [Componenten](#componenten)
 
 # Tools
 <a name="Tools"></a>
@@ -74,10 +74,35 @@ Hieronder zie je het schema voor RocketLaunch.
 
 Wanneer dit op een perfboard wordt geplaatst ziet dit er zo uit. Een stuk beter dan de breadboard variant.
 
+**TODO: Update foto met nieuwe startknop**
+
 ![RocketLaunchPerfboardWithoutButtons](uploads/64fe08c19662095602d5410278359561/RocketLaunchPerfboardWithoutButtons.jpg)
 ![PerfboardWiringVerticalWithMicroBit](uploads/215886440ba60c8a8f87480645eb581c/PerfboardWiringVerticalWithMicroBit.jpg)
 ![RocketLaunchArduinoShieldSoldering](uploads/e145e1f0db7b4365b4e35f5b36cc91b8/RocketLaunchArduinoShieldSoldering.jpg)
 
 ## Componenten
+Zoals al duidelijk te zien was zijn de Arduino Uno en Micro:Bit gebruikt. Daarnaast zijn er gebruikt:
+- Weerstanden
+<img src="uploads/63b4ed4ad39914e1c5123dd3db116a44/R381KSS-2.jpg" alt="1K_Resistor" height="150px">
+
+- Condensatoren
+<img src="uploads/df26de338ee3b081806bdf44d5f9b45a/1uf_ceramic_cap.jpg" alt="1uf_ceramic_capacitor" height="150px">
+
+- Logic converters
+<img src="uploads/b79ec06e89d98394bb7ae1e3a28cc0af/LogicConverter4Ch.jpg" alt="LogicConverter4Ch" height="150px">
+
+- IDC (**I**nsulation-**D**isplacement **C**ontact) connectors
+<img src="uploads/0aa1c888d6d8deb7ceb3a38c1ab738cc/IDCConnector.jpg" alt="IDC_connector" height="150px">
+<img src="uploads/3a29e0467503a23aae59e5e2ccf80d80/RocketLaunchIdcConnectors.jpg" alt="RocketLaunchIdcConnectors" height="150px">
+
+
+- JST-XH (**J**apan **S**olderless **T**erminal) connectors
+<img src="uploads/654657fd2d08f8f2766ec1b4b4a3144f/XHP-3-JST-FNT-MED.jpg" alt="JST_XH_connector" height="150px">
+
+- JST-SM (**J**apan **S**olderless **T**erminal) connector
+<img src="uploads/b7343a9ba55b2929d875a5b57799dd51/JST_SM.jpg" alt="JST_SM_connector" height="150px">
+
+- Schroef terminal block
+<img src="uploads/650b5829295ea711aff102f7177fc860/2pin_terminal-1000x1000.jpg" alt="2pin_terminal-1000x1000" height="150px">
 
 </details>
