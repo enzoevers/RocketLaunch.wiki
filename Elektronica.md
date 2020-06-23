@@ -119,3 +119,14 @@ Een logic level converter heeft de taak om het voltage van een signaal te verhog
 Hieronder zie je dat de Micro:Bit aangeeft dat het signalen op 3.3V wilt ontvangen en uitsturen en dat de Arduino aangeeft dat het op 5V signalen wilt ontvangen en uitsturen. Wanneer er dan een signaal op channel 3 door de Micro:Bit wordt gezet (LV3) dan komt ditzelfde signaal op op de andere kant van de channel (HV3), maar dan met 5V, weer uit om naar de Arduino te gaan. Anderson werkt dit hetzelfde.
 
 ![LogicLevelConverter](uploads/9d640ec79ce217ee9c7ecf8cde3ef55a/LogicLevelConverter.png)
+
+#### Power supply
+RocketLaunch moet natuurlijk ergens stroom van krijgen om te werken. Een paar AA batterijen zal echter niet werken. Dit komt omdat de LEDs veel stroom vragen. De WS2812B LEDs zijn RGB LEDs. Een WS2812B LED bestaat dus eigenlijk uit 3 LEDs. Een rode, groene en blauwe. Een gemiddelde LED is helder genoeg bij 20mA. Wanneer een circuit wordt gemaakt met een LED er in zal er dus ook altijd voor gezorgd worden dat er ~20mA over te LED gaat (door het gebruik van een weerstand). Één WS2812B LED zal dus maximaal ~60mA gebruiken wanneer alle drie de LEDs helemaal aan zijn (en witte kleur krijgt).
+
+![NeoPixel-Images](uploads/47f6008313e0d270ef8010d8b7a1b59c/NeoPixel-Images.png)
+
+Op de pagina over het frame in deze wiki is berekend dat de twee kleine doelen ieder 26 LEDs zullen hebben en de twee grote doelen ieder 36 LEDs. Het scoreboard heeft zelf ook nog 256 LEDs (32 x 8). In totaal zijn er dus 380 LEDs die ieder maximaal 60mA kunnen gebruiken. **Voor de LEDs moet er dus minimaal 22,8 Ampère zijn.**
+
+Naast de LEDs moeten de Arduino en Micro:Bit ook nog stroom krijgen. De Arduino zal nooit meer dan 1A gebruiken. De Micro:Bit kan [maximaal 120mA](https://tech.microbit.org/hardware/powersupply/#:~:text=USB%20Powering&text=%E2%80%9CUSB%20VREG%20electrical%20specifications%E2%80%9D%20indicates,sensor%2C%20and%20the%20LED%20display.) gebruiken wanneer het via de USB connector stroom krijgt (wat het geval is bij RocketLaunch).
+
+In totaal zal het gehele systeem dus maximaal ~23A gebruiken en zal een power supply van 26A dus genoeg zijn.
