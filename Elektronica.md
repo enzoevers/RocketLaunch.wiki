@@ -99,6 +99,13 @@ Zoals al duidelijk te zien was zijn de Arduino Uno en Micro:Bit gebruikt. Daarna
 - Schroef terminal block
 <img src="uploads/650b5829295ea711aff102f7177fc860/2pin_terminal-1000x1000.jpg" alt="2pin_terminal-1000x1000" height="150px">
 
+- Start/reset knop
+<img src="uploads/b9b47c91b7f021f49484eaa962bed0df/small_arcade_button_-_green-1000x1000.jpg" alt="small_arcade_button_-_green" height="150px">
+
+- Tuimelschakelaar
+<img src="uploads/29bdd862c4f8ac3bb65700547120f8bd/Tuimelschakelaar.jpg" alt="Tuimelschakelaar" height="150px">
+
+
 ### Uitleg van een aantal componenten
 
 #### Weerstand en condensator
