@@ -1,6 +1,9 @@
 # Content
 - [Tools](Tools)
 - [Elektronica](Elektronica)
+    - [Connecties](#connecties)
+    - [Schema](#schema)
+    - [Ccomponenten](#componenten)
 
 # Tools
 <a name="Tools"></a>
@@ -74,5 +77,7 @@ Wanneer dit op een perfboard wordt geplaatst ziet dit er zo uit. Een stuk beter 
 ![RocketLaunchPerfboardWithoutButtons](uploads/64fe08c19662095602d5410278359561/RocketLaunchPerfboardWithoutButtons.jpg)
 ![PerfboardWiringVerticalWithMicroBit](uploads/215886440ba60c8a8f87480645eb581c/PerfboardWiringVerticalWithMicroBit.jpg)
 ![RocketLaunchArduinoShieldSoldering](uploads/e145e1f0db7b4365b4e35f5b36cc91b8/RocketLaunchArduinoShieldSoldering.jpg)
+
+## Componenten
 
 </details>
