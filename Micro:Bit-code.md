@@ -8,10 +8,15 @@ Op deze pagina zal worden uitgelegd hoe de Micro:Bit is geprogrammeerd om in het
     - [Libraries (bibliotheken)](#Libraries-(bibliotheken))
     - [Code op de Micro:Bit zetten](#Code op de Micro:Bit zetten)
 - [Code](#Code)
+
+<details>
+<summary>Oude versie met blokken</summary>
+- [Code](#Code)
     - [Speler en doel management](#Speler en doel management)
     - [LED ring aansturing en animaties](#LED ring aansturing en animaties)
     - [Doel switch lezen](#Doel switch lezen)
     - [Seriële communicatie](#Seriële communicatie)
+</details>
 
 <a name="Tools & libraries"></a>
 # Tools & libraries
@@ -54,10 +59,19 @@ Als je de MadeCode app van de Microsoft store gebruikt is het heel simpel om de 
 
 ![InkedMakeCodeLeegProject_DownloadCode_LI_Crop](uploads/dcbef427090aa4f47a881194ed8057df/InkedMakeCodeLeegProject_DownloadCode_LI_Crop.jpg)
 
-<details>
-<summary>Oude versie met blokken</summary>
 <a name="Code"></a>
 # Code
+
+De code bestaat grotendeels uit twee onderdelen:
+1. [Het managen van de doelen](doel-management)
+2. [De communicatie met de Arduino](communicatie)
+
+## Doel management
+
+## Communicatie
+
+<details>
+<summary>Oude versie met blokken</summary>
 
 De code van de Micro:Bit bestaat uit de volgende onderdelen:
 - [Speler en doel management](#Speler en doel management)
