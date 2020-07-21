@@ -54,6 +54,8 @@ Als je de MadeCode app van de Microsoft store gebruikt is het heel simpel om de 
 
 ![InkedMakeCodeLeegProject_DownloadCode_LI_Crop](uploads/dcbef427090aa4f47a881194ed8057df/InkedMakeCodeLeegProject_DownloadCode_LI_Crop.jpg)
 
+<details>
+<summary>Oude versie met blokken</summary>
 <a name="Code"></a>
 # Code
 
@@ -243,3 +245,4 @@ Zoals als uitgelegd in het stukje [Communicatie Arduino <--> Micro:Bit op de Sys
 Voordat de LED strip wordt aangestuurd wordt het signaal naar 0 gezet zodat de Arduino weet dat het geen data moet gaan verzenden. Als de LED strip is aangestuurd kan de communicatie weer geenabled worden door het signaal naar 1 te zetten.
 
 <img src="uploads/f06751d974e0e3191f1fc2ff29e99df2/MicroBitEnableDisableCommunicationFunctie.PNG" alt="MicroBitEnableDisableCommunicationFunctie" height="250px">
+</details>
