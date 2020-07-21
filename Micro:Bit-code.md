@@ -67,8 +67,34 @@ De code bestaat grotendeels uit twee onderdelen:
 2. [De communicatie met de Arduino](#communicatie)
 
 ## Doel management
-Er is een doel-klasse gemaakt. Deze klasse heeft als doel om de LEDs op het doel aan te sturen en om te meten of het doel is geraakt.
+Er is een doel-klasse gemaakt. Deze klasse heeft als doel om de LEDs op het doel aan te sturen en om te meten of het doel is geraakt. Ook zijn er een aantal datastructuren gemaakt wat het makkelijker maakt om de pinnen voor de bepaald doel te groeperen.
 
+De enumerator (enum) hieronder wordt later in de code gebruikt om makkelijk te zien welk doel op welke plek zit.
+```javascript
+const TargetSocketLocationEnum = {TopLeft : 0, TopRight : 1, BottomLeft : 2, BottomRight : 3};
+```
+
+De PinAssignment klasse wordt gebruikt om de pinnen voor een bepaald doel te groeperen. Je ziet dat bij het groeperen van de pinnen ook al gebruikt wordt gemaakt van de TargetSocketLocationEnum enum.
+```javascript
+class PinAssignment {
+    ledDataPin : DigitalPin;
+    switchSignalPin : DigitalPin;
+
+    constructor(ledDataPin : DigitalPin, switchSignalPin : DigitalPin) {
+        // Code
+    }
+}
+
+let pinAssignments: PinAssignment[] = [null, null, null, null];
+// ! DO NOT CHANGE THE PINS !
+// These pins are hard-wired in the circuit.
+pinAssignments[TargetSocketLocationEnum.TopLeft] = new PinAssignment(DigitalPin.P8, DigitalPin.P0);
+pinAssignments[TargetSocketLocationEnum.TopRight] = new PinAssignment(DigitalPin.P14, DigitalPin.P11);
+pinAssignments[TargetSocketLocationEnum.BottomLeft] = new PinAssignment(DigitalPin.P2, DigitalPin.P5);
+pinAssignments[TargetSocketLocationEnum.BottomRight] = new PinAssignment(DigitalPin.P13, DigitalPin.P1);
+```
+
+De Target klasse wordt gebruikt om de doelen te maken en te managen. Bij het maken van de doelen zie je ook weer dat er gebruikt wordt gemaakt van de TargetSocketLocationEnum enum en de eerder gemaaktee pin groeperingen (PinAssignment).
 ```javascript
 class Target {
     player = 0;
@@ -114,6 +140,18 @@ class Target {
         // code
     }
 }
+
+const pointsBigTarget = 10;
+const pointsSmallTarget = 20;
+
+const targetBigLedCount = 36;
+const targetSmallLedCount = 26;
+
+let targets: Target[] = [null, null, null, null];
+targets[TargetSocketLocationEnum.TopLeft] = new Target(pointsSmallTarget, targetSmallLedCount, pinAssignments[TargetSocketLocationEnum.TopLeft]);
+targets[TargetSocketLocationEnum.TopRight] = new Target(pointsSmallTarget, targetSmallLedCount, pinAssignments[TargetSocketLocationEnum.TopRight]);
+targets[TargetSocketLocationEnum.BottomLeft] = new Target(pointsBigTarget, targetBigLedCount, pinAssignments[TargetSocketLocationEnum.BottomLeft]);
+targets[TargetSocketLocationEnum.BottomRight] = new Target(pointsBigTarget, targetBigLedCount, pinAssignments[TargetSocketLocationEnum.BottomRight]);
 ```
 
 ## Communicatie
