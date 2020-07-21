@@ -156,6 +156,48 @@ targets[TargetSocketLocationEnum.BottomRight] = new Target(pointsBigTarget, targ
 
 ## Communicatie
 
+Voor de communicatie tussen de Arduino en de Micro:Bit is een protocol opgesteld. Meer over dit protocol lees je [hier](systeem-werking#Protocol).
+
+Om het protocol te gebruiken in de Micro:Bit is een klasse gemaakt. Je ziet:
+- De karakter die worden gebruikt om aan te geven in welk deel van het bericht je zit (SerialProtocol.characters).
+- De onderwerp-karakters die ontvangen kunnen worden (SerialProtocol.receiveSubjects). De reden van *String.fromCharCode()* wordt gebruikt is omdat het protocol de byte waardes van de getallen 1 ... 4 stuurt en niet de karakters 1 ... 4.
+- De onderwerp-karakters die de Micro:Bit kan verzenden naar de Arduino (SerialProtocol.sendSubject).
+
+```javasctript
+class SerialProtocol {
+    constructor(){}
+
+    characters = {
+        start : "#",
+        stop : "%",
+        valueSeperator : ";"
+    }
+
+    receiveSubjects = {
+        playerCount : String.fromCharCode(1),
+        gameMode : String.fromCharCode(2),
+        start : String.fromCharCode(3),
+        quit : String.fromCharCode(4)
+    }
+
+    sendSubject = {
+        hit : 1
+    }
+}
+```
+
+**TODO: LED interrupt uitleg**
+
+```javascript
+function enableCommunication () {
+    pins.digitalWritePin(commEnableOutPin, 1);
+}
+
+function disableCommunication () {
+    pins.digitalWritePin(commEnableOutPin, 0);
+}
+```
+
 <details>
 <summary>Oude versie met blokken</summary>
 
