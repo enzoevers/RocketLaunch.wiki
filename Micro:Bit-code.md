@@ -63,10 +63,58 @@ Als je de MadeCode app van de Microsoft store gebruikt is het heel simpel om de 
 # Code
 
 De code bestaat grotendeels uit twee onderdelen:
-1. [Het managen van de doelen](doel-management)
-2. [De communicatie met de Arduino](communicatie)
+1. [Het managen van de doelen](#doel-management)
+2. [De communicatie met de Arduino](#communicatie)
 
 ## Doel management
+Er is een doel-klasse gemaakt. Deze klasse heeft als doel om de LEDs op het doel aan te sturen en om te meten of het doel is geraakt.
+
+```javascript
+class Target {
+    player = 0;
+    points = 0;
+    numLeds = 0;
+    pinAssignment: PinAssignment;
+    lastSwitchState = 1; // Pull-up signal
+    lastHit_ms = 0;
+    debounceTime_ms = 10;
+    registeredHit = true;
+    ledStrip: neopixel.Strip = null;
+    ledHue = 0;
+
+    constructor(points: number, numLeds: number, pinAssignment: PinAssignment) {
+        // code
+    }
+
+    setPlayer(player: number) {
+        // code
+    }
+
+    initLeds() {
+        // code
+    }
+
+    initSwitch() {
+        // code
+    }
+    
+    isHit() {
+        // code
+    }
+
+    startupAnimation() {
+        // code
+    }
+
+    stopAnimation() {
+        // code
+    }
+
+    hitAnimation() {
+        // code
+    }
+}
+```
 
 ## Communicatie
 
